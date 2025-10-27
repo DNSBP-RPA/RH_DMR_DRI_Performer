@@ -1,0 +1,273 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TOCOnline_ProcuraNIF" this:TOCOnline_ProcuraNIF.in_strNIF="516909002" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strNIF" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1161,1928</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>TOCOnline_ProcuraNIF_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TOCOnline_SearchNIF" sap:VirtualizedContainerService.HintSize="1171,2473" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="592,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;TOCOnline - Procura por NIF&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: TOConline - Área pessoal - Empresas - As minhas empresas" sap:VirtualizedContainerService.HintSize="592,2113" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" OpenMode="Never" ScopeGuid="650e918d-0b09-4394-9260-9396da7361a0" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="558,1864" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="sd:DataTable" Name="datContabilidade" />
+              <Variable x:TypeArguments="sd:DataTable" Name="datContabilidadeFiltered" />
+              <Variable x:TypeArguments="x:Boolean" Name="boolPesquisaNIF" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NGoToUrl DisplayName="Go To URL" sap:VirtualizedContainerService.HintSize="524,114" sap2010:WorkflowViewState.IdRef="NGoToUrl_2" Url="https://app3.toconline.pt/companies" Version="V3" />
+            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="524,1191" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+              <TryCatch.Try>
+                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="3" DisplayName="Type Into 'INPUT'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="334,218" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="DebuggerApi" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Text="[in_strNIF]" Timeout="1" Version="V3">
+                  <uix:NTypeInto.Target>
+                    <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/companies" CVScreenId="095b4d27-5c4f-4fac-b385-61e22a1b900d" CvTextArea="56, 238, 194, 18" CvTextArgument="Pesquisar por nome ou NIF" CvType="Text" DesignTimeRectangle="56, 235, 536, 24" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-COMPANIES' /&gt;&lt;webctrl id='page' shadowhostid='' tag='CASPER-SIMPLE-PAGE' /&gt;&lt;webctrl id='search' shadowhostid='page' tag='PAPER-INPUT' /&gt;&lt;webctrl shadowhostid='search' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-COMPANIES' /&gt;&lt;webctrl id='page' shadowhostid='' tag='CASPER-SIMPLE-PAGE' /&gt;&lt;webctrl id='search' shadowhostid='page' tag='PAPER-INPUT' /&gt;&lt;webctrl shadowhostid='search' tag='INPUT' type='' class='' aaname='' /&gt;" Guid="57e0b542-abb3-407e-9bbe-eb01e49f5957" InformativeScreenshot="841e887ac5f73fcc04ad16184d3b939a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline - Área contabilista - Empresas - As minhas empresas' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                  </uix:NTypeInto.Target>
+                </uix:NTypeInto>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="490,997" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <Sequence sap:VirtualizedContainerService.HintSize="484,927" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="TOCOnline_Login.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="450,204" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Subprocess\TOCOnline_Login.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_strURL">https://app2.toconline.pt/login</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_strCredential">cred_TOCOnline</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: TOConline - Área pessoal - Empresas - As minhas empresas" sap:VirtualizedContainerService.HintSize="450,661" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" IsIncognito="True" OpenMode="Never" ScopeGuid="482fb534-12b2-47fe-bd08-5cedcb2992f5" Version="V2" WindowResize="Maximize">
+                        <uix:NApplicationCard.Body>
+                          <ActivityAction x:TypeArguments="x:Object">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,419" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <Sequence.Variables>
+                                <Variable x:TypeArguments="sd:DataTable" Name="datContabilidade" />
+                                <Variable x:TypeArguments="sd:DataTable" Name="datContabilidadeFiltered" />
+                                <Variable x:TypeArguments="x:Boolean" Name="boolPesquisaNIF" />
+                              </Sequence.Variables>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <uix:NGoToUrl DisplayName="Go To URL" sap:VirtualizedContainerService.HintSize="382,114" sap2010:WorkflowViewState.IdRef="NGoToUrl_3" Url="https://app3.toconline.pt/companies" Version="V3" />
+                              <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="3" DisplayName="Type Into 'INPUT'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382,243" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="DebuggerApi" ScopeIdentifier="482fb534-12b2-47fe-bd08-5cedcb2992f5" Text="[in_strNIF]" Timeout="1" Version="V3">
+                                <uix:NTypeInto.Target>
+                                  <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/companies" CVScreenId="095b4d27-5c4f-4fac-b385-61e22a1b900d" CvTextArea="56, 238, 194, 18" CvTextArgument="Pesquisar por nome ou NIF" CvType="Text" DesignTimeRectangle="56, 235, 536, 24" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-COMPANIES' /&gt;&lt;webctrl id='page' shadowhostid='' tag='CASPER-SIMPLE-PAGE' /&gt;&lt;webctrl id='search' shadowhostid='page' tag='PAPER-INPUT' /&gt;&lt;webctrl shadowhostid='search' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-COMPANIES' /&gt;&lt;webctrl id='page' shadowhostid='' tag='CASPER-SIMPLE-PAGE' /&gt;&lt;webctrl id='search' shadowhostid='page' tag='PAPER-INPUT' /&gt;&lt;webctrl shadowhostid='search' tag='INPUT' type='' class='' aaname='' /&gt;" Guid="d6821826-8c13-4218-aa7c-2ff415cd3dbd" InformativeScreenshot="841e887ac5f73fcc04ad16184d3b939a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline - Área contabilista - Empresas - As minhas empresas' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                                </uix:NTypeInto.Target>
+                              </uix:NTypeInto>
+                            </Sequence>
+                          </ActivityAction>
+                        </uix:NApplicationCard.Body>
+                        <uix:NApplicationCard.TargetApp>
+                          <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="2047eb115eff53b6a66eea3d22b4d742.jpg" Selector="&lt;html app='chrome.exe' title='TOConline*' /&gt;" Title="TOConline - Área contabilista - Empresas - As minhas empresas" Url="https://app2.toconline.pt/*" />
+                        </uix:NApplicationCard.TargetApp>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </uix:NApplicationCard>
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="524,497" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <TryCatch.Try>
+                <Sequence sap:VirtualizedContainerService.HintSize="416,244" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'ENTRAR'" sap:VirtualizedContainerService.HintSize="382,182" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/companies" CVScreenId="d34ee377-9afa-4c33-a6a9-0292ee283217" CvTextArea="70, 317, 50, 12" CvTextArgument="ENTRAR" CvType="Text" DesignTimeRectangle="71, 315, 48, 18" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-COMPANIES' /&gt;&lt;webctrl aaname='ENTRAR' idx='3' shadowhostid='' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-COMPANIES' /&gt;&lt;webctrl aaname='ENTRAR' type='' shadowhostid='' tag='SPAN' class='' check:innerText='ENTRAR' /&gt;" Guid="2166dd97-4832-4aa9-9022-c50747a6fe85" InformativeScreenshot="3a0e3a810cf165bff9ec0011ab099338.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline - Área contabilista - Empresas - As minhas empresas' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="420,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <Throw DisplayName="Throw NIF sem resultado" Exception="[New BusinessRuleException(&quot;NIF nao encontrado no TOC Online&quot;)]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="1e3b43d5c0c8ec8212bce97c135ed21c.jpg" Selector="&lt;html app='chrome.exe' title='TOConline*' /&gt;" Title="TOConline - Área contabilista - Empresas - As minhas empresas" Url="https://app2.toconline.pt/*" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="522,164" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;TOCOnline - Procura por NIF com sucesso&quot;]" />
+  </Sequence>
+</Activity>

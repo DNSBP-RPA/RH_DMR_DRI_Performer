@@ -1,0 +1,225 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TOCOnline_OpenTab" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strTab" Type="InArgument(x:String)" />
+    <x:Property Name="in_strMenu" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>2727,876</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>TOCOnline_OpenTab_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TOCOnline_OpenMenu" sap:VirtualizedContainerService.HintSize="496,706" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[String.format(&quot;TOCOnline - A abrir o menu {0} - {1}&quot;,in_strTab,in_strMenu)]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="434,322" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: TOConline - Área pessoal - Empresas - As minhas empresas" sap:VirtualizedContainerService.HintSize="484,586" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" OpenMode="Never" ScopeGuid="650e918d-0b09-4394-9260-9396da7361a0" Version="V2">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,369" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="sd:DataTable" Name="datContabilidade" />
+                  <Variable x:TypeArguments="sd:DataTable" Name="datContabilidadeFiltered" />
+                  <Variable x:TypeArguments="x:Boolean" Name="boolPesquisaNIF" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:Hover DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateHover="{x:Null}" DisplayName="Hover tab" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Hover_1">
+                  <ui:Hover.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Hover.CursorPosition>
+                  <ui:Hover.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d1361df1-8ce1-40f9-9179-35c6dbb5b28e" InformativeScreenshot="db5479f1a14f61dc5a84e3dabfe510e9" Selector="[string.Format(&quot;&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='{0}' shadowhostid='main_menu' tag='SPAN' /&gt;&quot;, in_strTab)]">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:Hover.Target>
+                </ui:Hover>
+                <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click Menu" sap:VirtualizedContainerService.HintSize="388,107" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT">
+                  <ui:Click.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Click.CursorPosition>
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7963b306-fb47-4257-99a4-b48bcca30fc4" InformativeScreenshot="63f043f8be1cbc75cd942f8e09c353e8" Selector="[string.Format(&quot;&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='{0}' parentid='modal_menu' shadowhostid='main_menu' tag='A' /&gt;&quot;, in_strMenu)]">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                      <ui:Target.WaitForReady>
+                        <InArgument x:TypeArguments="ui:WaitForReady" />
+                      </ui:Target.WaitForReady>
+                    </ui:Target>
+                  </ui:Click.Target>
+                </ui:Click>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="486c943fa0c67dcd30a2f6888c1dce41.png" Selector="&lt;html app='chrome.exe' url='*' /&gt;" Url="*" />
+          </uix:NApplicationCard.TargetApp>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </uix:NApplicationCard>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="400,159" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Throw Exception="[new Exception(String.Format(&quot;Não foi possivel abrir o menu {0} - {1}&quot;,in_strTab,in_strMenu))]" sap:VirtualizedContainerService.HintSize="334,90" sap2010:WorkflowViewState.IdRef="Throw_2" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,52" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;TOCOnline - Menu aberto com sucesso&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>

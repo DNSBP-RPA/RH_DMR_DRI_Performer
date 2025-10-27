@@ -1,0 +1,1167 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TOCOnline_DownloadFicheiros_DMR_DRI" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TransactionItem" Type="InOutArgument(ui:QueueItem)" />
+    <x:Property Name="out_strPathDRI" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strPathDMR" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strValorDMR" Type="OutArgument(x:String)" />
+    <x:Property Name="out_strValorDRI" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap:VirtualizedContainerService.HintSize>1103,7350</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Semantic.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ServiceModel.Activities</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TOCOnline_DownloadFicheiros_DMR_DRI" sap:VirtualizedContainerService.HintSize="1703,7084" sap2010:WorkflowViewState.IdRef="Sequence_174">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strMes" />
+      <Variable x:TypeArguments="x:Int32" Name="intDia" />
+      <Variable x:TypeArguments="x:Int32" Name="intMes" />
+      <Variable x:TypeArguments="x:String" Name="strIdxDMR" />
+      <Variable x:TypeArguments="x:String" Name="strIdxDRI" />
+      <Variable x:TypeArguments="x:String" Name="strEstadoProcessamento" />
+      <Variable x:TypeArguments="x:String" Name="strNIF" />
+      <Variable x:TypeArguments="x:String" Name="strUserEmail" />
+      <Variable x:TypeArguments="ss:SecureString" Name="secEmailPass" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolDownloadDMR" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolDownloadDRI" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolCaminhoFicheiro" />
+      <Variable x:TypeArguments="x:String" Name="strResultadoCaminhoFicheiro" />
+      <Variable x:TypeArguments="x:String" Name="strNomeFicheiroDRI" />
+      <Variable x:TypeArguments="x:String" Name="strNomeFicheiroDMR" />
+      <Variable x:TypeArguments="x:Int32" Name="intCount" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="748,173" sap2010:WorkflowViewState.IdRef="LogMessage_29" Level="Info" Message="[&quot;Download Ficheiros DMR DRI no TOCOnline&quot;]" />
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: TOConline - Área pessoal - Empresas - As minhas empresas" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="748,6888" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" InteractionMode="DebuggerApi" IsIncognito="True" OpenMode="Never" ScopeGuid="650e918d-0b09-4394-9260-9396da7361a0" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence sap:VirtualizedContainerService.HintSize="714,6648" sap2010:WorkflowViewState.IdRef="Sequence_46">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="680,417" sap2010:WorkflowViewState.IdRef="TryCatch_10">
+              <TryCatch.Try>
+                <uix:NHover DisplayName="Hover 'Salários'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334,157" HoverTime="3" sap2010:WorkflowViewState.IdRef="NHover_2" InteractionMode="HardwareEvents" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V3">
+                  <uix:NHover.Target>
+                    <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/my_company/summary" CVScreenId="f36e0d7e-d31d-42d5-95b4-72eea77713f2" CvTextArea="938, 182, 59, 15" CvTextArgument="SALARIOS" CvType="Text" DesignTimeRectangle="930, 183, 77, 18" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='Salários' shadowhostid='main_menu' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='Salários' shadowhostid='main_menu' tag='SPAN' type='' class='title-wrapper' check:innerText='SALÁRIOS' /&gt;" Guid="b0a14234-d744-4c7d-aeda-7f124ed9eb1c" InformativeScreenshot="21feeee8ce6b2b251cb4dbc604dff1cb.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                  </uix:NHover.Target>
+                </uix:NHover>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,22" sap2010:WorkflowViewState.IdRef="Catch`1_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <uix:NHover DisplayName="Hover 'Salários'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334,157" HoverTime="3" sap2010:WorkflowViewState.IdRef="NHover_3" InteractionMode="HardwareEvents" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V4">
+                      <uix:NHover.Target>
+                        <uix:TargetAnchorable BrowserURL="app9.toconline.pt/my_company/summary" CVScreenId="b58dd1de-90fc-4f59-94b0-6a25ddefd8d6" CvTextArea="1111, 277, 73, 16" CvTextArgument="SALARIOS" CvType="Text" DesignTimeRectangle="1101, 276, 96, 23" DesignTimeScaleFactor="1.25" ElementType="Text" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='Salários' shadowhostid='main_menu' tag='SPAN' type='' class='title-wrapper' check:innerText='SALÁRIOS' /&gt;" Guid="eacef473-1bc3-45b9-8157-24fc67a8e6cd" InformativeScreenshot="49c5b1130cf5be1a40d35d03792f9cd5.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline - Empresa - Sumário - Resumo' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NHover.Target>
+                    </uix:NHover>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+            </TryCatch>
+            <uix:NClick ActivateBefore="True" AlterIfDisabled="True" ClickType="Single" DisplayName="Click 'Declarações - DMR/DRI'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="680,189" sap2010:WorkflowViewState.IdRef="NClick_27" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/my_company/summary" CVScreenId="3005f16b-c21c-45aa-83a1-1e7c0c017562" CvTextArea="976, 320, 136, 16" CvTextArgument="Declaracoes - DMR/DRI" CvType="Text" DesignTimeRectangle="973, 316, 236, 23" DesignTimeScaleFactor="1" ElementType="ListItem" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl css-selector='div&amp;gt;ul&amp;gt;li&amp;gt;ul&amp;gt;li' idx='12' shadowhostid='main_menu' tag='LI' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl type='' class='' shadowhostid='main_menu' tag='LI' aaname='                                                                                                                                                                                ' check:innerText='Declarações - DMR/DRI' /&gt;" Guid="581327f8-21d9-4ee4-a5da-401ce30f87db" InformativeScreenshot="54d21774a0cafe6a0df1c7f4323856cd.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NClick>
+            <Assign sap:VirtualizedContainerService.HintSize="680,114" sap2010:WorkflowViewState.IdRef="Assign_58">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[intDia]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[today.day]</InArgument>
+              </Assign.Value>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="680,114" sap2010:WorkflowViewState.IdRef="Assign_60">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[intMes]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[today.Month]</InArgument>
+              </Assign.Value>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Assign>
+            <Switch x:TypeArguments="x:Int32" DisplayName="Switch" Expression="[intMes]" sap:VirtualizedContainerService.HintSize="680,57" sap2010:WorkflowViewState.IdRef="Switch`1_2">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Sequence x:Key="1" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_61">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Jan</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_62">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">72</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_63">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">86</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="2" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_64">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Fev</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_65">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">73</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_66">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">87</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="3" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_69">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_67">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Mai</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_68">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">74</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_69">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">88</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="4" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_70">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_70">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Abr</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_71">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">75</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_72">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">89</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="5" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_71">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_73">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Mai</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_74">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">76</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_75">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">90</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="6" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_72">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_76">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Jun</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_77">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">77</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_78">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">91</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="7" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_73">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_79">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Jul</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_80">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">78</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_81">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">92</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="8" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_74">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_82">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Ago</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_83">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">79</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_84">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">93</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="9" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_75">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_85">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Set</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_86">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">80</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_87">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">94</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="10" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_76">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_88">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Out</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_89">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">81</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_90">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">95</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="11" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_77">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_91">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Nov</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_92">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">82</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_93">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">96</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+              <Sequence x:Key="12" sap:VirtualizedContainerService.HintSize="468,397" sap2010:WorkflowViewState.IdRef="Sequence_78">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_94">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strMes]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">Dez</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_95">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDMR]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">83</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="434,107" sap2010:WorkflowViewState.IdRef="Assign_96">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[strIdxDRI]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">97</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </Switch>
+            <uix:NGetText DisplayName="Get Text DMR" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="680,189" sap2010:WorkflowViewState.IdRef="NGetText_5" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="https://app4.toconline.pt/chores/entity-payroll?year=2024&amp;show=1" DesignTimeRectangle="646, 424, 131, 32" FullSelectorArgument="[&quot;&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl idx='&quot; + strIdxDMR + &quot;' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' /&gt;&quot;]" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl type='' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' class='' aaname='                        ' /&gt;" Guid="86e41e4b-a753-4a53-ba42-9b107b611b51" ImageBase64="" InformativeScreenshot="dd6a7dce1e418e1d2a43bc82cdbfa659.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector" Visibility="Interactive" />
+              </uix:NGetText.Target>
+              <uix:NGetText.Text>
+                <OutArgument x:TypeArguments="x:String">[out_strValorDMR]</OutArgument>
+              </uix:NGetText.Text>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NGetText>
+            <uix:NGetText DisplayName="Get Text DRI" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="680,189" sap2010:WorkflowViewState.IdRef="NGetText_6" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+              <uix:NGetText.Target>
+                <uix:TargetAnchorable BrowserURL="https://app4.toconline.pt/chores/entity-payroll?year=2024&amp;show=1" DesignTimeRectangle="646, 460, 131, 32" FullSelectorArgument="[&quot;&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl idx='&quot; + strIdxDRI + &quot;' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' /&gt;&quot;]" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl type='' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' class='' aaname='                        ' /&gt;" Guid="de0f4c2d-9939-4b31-a82a-bd39612999ec" ImageBase64="" InformativeScreenshot="7ee2af11a904b9f43d644ab2cd528387.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector" Visibility="Interactive" />
+              </uix:NGetText.Target>
+              <uix:NGetText.Text>
+                <OutArgument x:TypeArguments="x:String">[out_strValorDRI]</OutArgument>
+              </uix:NGetText.Text>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NGetText>
+            <Sequence DisplayName="Download Ficheiros DMR DRI" sap:VirtualizedContainerService.HintSize="680,5317" sap2010:WorkflowViewState.IdRef="Sequence_146">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <TryCatch DisplayName="Try Catch download DMR" sap:VirtualizedContainerService.HintSize="646,2708" sap2010:WorkflowViewState.IdRef="TryCatch_6">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch.Try>
+                  <If Condition="[out_strValorDMR &lt;&gt; &quot;---&quot;]" DisplayName="Download DMR" sap:VirtualizedContainerService.HintSize="608,2448" sap2010:WorkflowViewState.IdRef="If_40">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="574,2285" sap2010:WorkflowViewState.IdRef="Sequence_147">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="DMR" sap:VirtualizedContainerService.HintSize="540,2225" sap2010:WorkflowViewState.IdRef="Sequence_138">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click DMR" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="506,189" sap2010:WorkflowViewState.IdRef="NClick_56" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app10.toconline.pt/chores/entity-payroll?year=2024&amp;show=1" DesignTimeRectangle="646, 458, 131, 32" FullSelectorArgument="[&quot;&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl idx='&quot; + strIdxDMR + &quot;' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' /&gt;&quot;]" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl type='' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' class='' aaname='                        ' check:innerText='146,00' /&gt;" Guid="90dcbcbe-d77a-4c20-9901-e8d0315ad722" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAIcAAAAkCAYAAACjbylKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAANdSURBVHhe7ZtBSxtBGIb9g/GygUhA0eohCApNC+rBlHrJUqpQtgdz0IMGbCGxh0BJoARsQCLESEkQIyWtLggRI0F/wNv5Nps4JjM0sU3I4nd4YCezM3t4n/1mNtmM3d/fg2FUsByMFpaD0cJyMFpYDkbLk+S4vLxEuVzG8fExCoUCM6JQPpQT5aXK8W/0Jcft7a1zsfPzc1xfX+Pu7k55HjMaUD6UE+VFuVF+qvN09CUHXeDi4kLZx4w2lBvlp+rT0bMcVJrIQFUf4w0ov36WmJ7lIOuoRKn6GG9A+fVTPXqWgzY3vMfwNpQf5ajqU9GzHLT7VX3OeIt+cmQ5nhksxzBo1GGX8kjFTazMBGAdKs4hTjYx5fNh/GUSVfnzRhW57QhCQQPjPgt5uU/mZxrmfAB+msMfgpkoodbqE3NkoiFMGKLPZyAUTaJUk8YqYDmGQP4DBfKAUo7GGeLz7jmyHDd5xGZIChHom3VYH9OoyONaNIqITYuxxgI2EklsLU06Y8xs3ekvxprtxfdJ7G8vOxL632VR75xHguUYAnapiEqtjmoirJWj+iUMfzCAiQ45KnshMSaAjVyta8wjjiynYix+rjbbV2lEaK4oCZCHRRVj4ZM7bw2ZVdH2mcjeSHN0wHIMEa0ctgjSMBD5moL1SA5RTeZEO7AMUywJFL4/GMZWQSHKoeXM/SrhykFCtOeSj5vnN6tZGPu/pDk6YDmGiFqOGrJRsWzM76LS6AzRbdNysJFEam8Ns1QBDMUdz3J4G5UcdbEcTPkmETuhtkYOKdTKzgtHFuvoYQ4HlsPbdMthY/81haSCnkrEJjMojudEVXHnaMoRcGWScPccsztnzbZqz9Geh/ccI4eqctg/viN30GIXKxTo3DpSByXY7TEGZle3EBePs86yMr2JYkOMP02LpxcLmVNxzE8r3ka955DpLv90lxfjEYT8dKcbmFraRO632+csJdISw99zMC3q30xRKdaQuVL3/yssh2exkXk7iZX2BvT/w3IwWgYiB/9k730G9pM9v+zjfQb2sg+/Juh9BvaaIEHW8QvG3mSgLxgT/NcEb0H5UE6UF+U20L8mtKDSRBejzQ3tfpnRhPKhnPpZSmSeJAfzPGA5GC0sB6OF5WC0jNGGhWG6KeMPUfgwQX6F1+oAAAAASUVORK5CYII=" InformativeScreenshot="16c7e8d02d900d8abe517a8e9c9d619d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector, Image" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Histórico" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="506,189" sap2010:WorkflowViewState.IdRef="NClick_57" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll?year=2024&amp;show=1" CVScreenId="d4eee6a2-f6a4-4d21-b360-84f899acec12" CvElementArea="928, 798, 309, 41" CvTextArea="947, 809, 274, 15" CvTextArgument="HISTORICO E DOCUMENTOS ARQUIVADOS" CvType="Button" DesignTimeRectangle="948, 810, 271, 17" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='EXECUTE-CHORE-WIZARD' /&gt;&lt;webctrl parentid='wizardPrevButton' shadowhostid='' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='EXECUTE-CHORE-WIZARD' /&gt;&lt;webctrl parentid='wizardPrevButton' shadowhostid='' tag='SPAN' type='' class='wizard-text' aaname='Histórico e documentos arquivados' check:innerText='HISTÓRICO E DOCUMENTOS ARQUIVADOS' /&gt;" Guid="b16dd7ec-a221-4732-8c03-d008fe7f6788" InformativeScreenshot="8441d9fa6f396aaad9f2089edbad8253.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Download" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="506,189" sap2010:WorkflowViewState.IdRef="NClick_63" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/377649736" CVScreenId="6b55fd51-c64a-4ee4-9a86-42f62d7bffc9" CvElementArea="1878, 281, 33, 37" CvType="Icon" DesignTimeRectangle="1882, 284, 30, 30" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' type='' class='' aaname='' /&gt;" Guid="be0304b3-507e-46b1-8239-61e407b0cea8" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAATjSURBVFhHxVfbT1xFHD5/hywUbLWQkloNQUyX2953WWBhodhaH9SXxuiDD/qyIPrSQuvlRaUIBBG5X0LYrltg7YKhCglBAkpQEgkJCeWWaKpNE2s+5zdnz56zxwEOdI2TfMnJmd9833d+v5k5M5KvqgaEcv8FlFdWo4yhtKIKXp8f3vJKlDB4yirgLvXB7S2Hy1sGV0kZnCWlcHp0YO+oj2IolsbQWOIgLuIkbtIgre3tbezu7mJvbw+SjwwwUGcZC1JMqAZkcRJxMBTWvIyctwLIutGMJz/vh6l7jIOes643877Cmss8lhsjU4wjbkgxw7C5uYmtrS3s7OxAUkxQZ2mCAZ9qwO3F2boGWbRnAk/030HKQFQI3tc7gdSu2zhbe42PVQ2pGSKtjY0NbmZ8fBySthRxE1QClmKHxwvz5deQ1hni5CLhg0Cm074MIf+lVzgXcRK3YmZ9fZ2bGRsbgyQyoWThzPsfIaX/G6HIkcCylP3eh/HsKGbW1ta4mXA4zIzoTbBJZ3eVIL1lECl9STChgHFlsHlkd5dwDdJaXV3lZkKhECShidYhMVkSQB9IGqS1vLzMzQSDQUjacpDbMyyFlEoRSVIQKxNpLS4uYmVlBSMjI5BoaSlzwsyWXUpfREyQTDAN84VLmJ+fx9LSEoaHhyHx1cFM2JweNsNviQfG0Pjjr3j46G/s16bu7eGZ0bvCsXqc+CKI2dlZLCwsYGBgABItK6pZdv2NQ7NB7VxQLESNjK7df4Dc0PfCGC1MbDu4Ev4Wc3Nz6O3thUS1srJsmHrGhQO0oCZ6T1D66hdWce/BQ7zw9eFmTg5OYmZmBt3d3ZCoJOaqi9yhKFgLRUwEbV/gh1+w/Nv9hH4RMpiRoalpdHZ2QrI63Hj2zXcO3LYVaMX0+Pn3P3i/toni9Hj39iQ6OjogWewunG74VBikh1FygtFY/2gU7e3tkIptTmTc7BMG6WGUnGA0Nm84ira2NkhFVgdM7E8pCtJDSy5qf/71SBh7EE4ORtHa2kpG7McychiMxp4aiqKlpUU2ktF09NKI2nEykjd8RzXy9NX/b7JWjkRUI+feOPryFbXjZCQQnFCMOJDnq37snVUPI7HpbKJ+FR6XJyst3wKLsQlrhFyBkdinmJGJSERevha7E1SerMC1Q09k1Pb76Wnx3K3veKyoLw6m9erIBKLR2IZGW3yxzYGCYhtSDzkGfLayzgWMtI9/WhNyKEjrCPJD89TUlLzF00+PslLIypPrf9HQpH1ckMbzlTWIsLJMT8d+enQWsTrVrGTWf/CfHhXJRGbdda41OSkfA7q6utSDkcXhYnPFgfwiK9Jv9gtJkoH0pl6uQVqUjfjBSHtUVEqUX2TBiWa22yb5OpHe1MO5SYO0Eo6K2sOzXCIyY+MDMmsbkzJneDkCDTETNq5BWgmHZ/11Ql5Fqpmc6kswsSvncQzRmFR25czxX0w0wTT+dZ0QXbBUM3Y2qawwFxbjdF0jUtgl3FC5KIbFZtY28LHEQXuVkgn9BWt0dHSfKyc/ULt5HWlSydmRDeV6K5DN/k2nrn7CJx7tyAR6pnfZr7/NYnw4X2jhY2gscRAXN8G4SYO0Eq6cB13CbS5PPDv0RURKX0dpNjMhMna+QAY90zvqoxjFQDEZYBzERZzETRqkpV7Cw/gH/KVHP/Sc3GsAAAAASUVORK5CYII=" InformativeScreenshot="466159354ae51cb9147ebd799c50a46d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[intCount &lt;&gt; 3]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="506,728" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_4">
+                            <ui:InterruptibleDoWhile.Body>
+                              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="472,582" sap2010:WorkflowViewState.IdRef="Sequence_180">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="438,417" sap2010:WorkflowViewState.IdRef="TryCatch_9">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <TryCatch.Try>
+                                    <uix:NGetText DelayBefore="1" DisplayName="Get Text 'Nome de ficheiro'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NGetText_10" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" TextString="[strNomeFicheiroDMR]" Version="V3">
+                                      <uix:NGetText.Target>
+                                        <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/515192634" CVScreenId="bfc52769-bc0e-4918-bd11-a84336d0e428" CvElementArea="131, 425, 1055, 24" CvType="InputBox" DesignTimeRectangle="136, 429, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' aaname='Nome de ficheiro:' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' aaname='Nome de ficheiro:' /&gt;" Guid="06f83065-e452-44cc-b4f0-4364234c4ab7" InformativeScreenshot="ff955f575481431148da2003423ed59b.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                          <uix:TargetAnchorable.Anchors>
+                                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                              <uix:Target CVScreenId="bfc52769-bc0e-4918-bd11-a84336d0e428" CvTextArea="32, 431, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 426, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="4042c80a-087d-4e3d-9d9c-bf9d4f64bbd7" SearchSteps="Selector, FuzzySelector, CV" />
+                                            </scg:List>
+                                          </uix:TargetAnchorable.Anchors>
+                                        </uix:TargetAnchorable>
+                                      </uix:NGetText.Target>
+                                    </uix:NGetText>
+                                  </TryCatch.Try>
+                                  <TryCatch.Catches>
+                                    <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,22" sap2010:WorkflowViewState.IdRef="Catch`1_10">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ActivityAction x:TypeArguments="s:Exception">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                        </ActivityAction.Argument>
+                                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Download" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NClick_71" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                                          <uix:NClick.Target>
+                                            <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/377649736" CVScreenId="3156dd60-c744-40c2-a51b-1e752e47c748" CvElementArea="1878, 281, 33, 37" CvType="Icon" DesignTimeRectangle="1882, 284, 30, 30" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' type='' class='' aaname='' /&gt;" Guid="5dc3fc62-e5ec-440d-a2a2-d0f52e730e55" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACIAAAAiCAYAAAA6RwvCAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAATjSURBVFhHxVfbT1xFHD5/hywUbLWQkloNQUyX2953WWBhodhaH9SXxuiDD/qyIPrSQuvlRaUIBBG5X0LYrltg7YKhCglBAkpQEgkJCeWWaKpNE2s+5zdnz56zxwEOdI2TfMnJmd9833d+v5k5M5KvqgaEcv8FlFdWo4yhtKIKXp8f3vJKlDB4yirgLvXB7S2Hy1sGV0kZnCWlcHp0YO+oj2IolsbQWOIgLuIkbtIgre3tbezu7mJvbw+SjwwwUGcZC1JMqAZkcRJxMBTWvIyctwLIutGMJz/vh6l7jIOes643877Cmss8lhsjU4wjbkgxw7C5uYmtrS3s7OxAUkxQZ2mCAZ9qwO3F2boGWbRnAk/030HKQFQI3tc7gdSu2zhbe42PVQ2pGSKtjY0NbmZ8fBySthRxE1QClmKHxwvz5deQ1hni5CLhg0Cm074MIf+lVzgXcRK3YmZ9fZ2bGRsbgyQyoWThzPsfIaX/G6HIkcCylP3eh/HsKGbW1ta4mXA4zIzoTbBJZ3eVIL1lECl9STChgHFlsHlkd5dwDdJaXV3lZkKhECShidYhMVkSQB9IGqS1vLzMzQSDQUjacpDbMyyFlEoRSVIQKxNpLS4uYmVlBSMjI5BoaSlzwsyWXUpfREyQTDAN84VLmJ+fx9LSEoaHhyHx1cFM2JweNsNviQfG0Pjjr3j46G/s16bu7eGZ0bvCsXqc+CKI2dlZLCwsYGBgABItK6pZdv2NQ7NB7VxQLESNjK7df4Dc0PfCGC1MbDu4Ev4Wc3Nz6O3thUS1srJsmHrGhQO0oCZ6T1D66hdWce/BQ7zw9eFmTg5OYmZmBt3d3ZCoJOaqi9yhKFgLRUwEbV/gh1+w/Nv9hH4RMpiRoalpdHZ2QrI63Hj2zXcO3LYVaMX0+Pn3P3i/toni9Hj39iQ6OjogWewunG74VBikh1FygtFY/2gU7e3tkIptTmTc7BMG6WGUnGA0Nm84ira2NkhFVgdM7E8pCtJDSy5qf/71SBh7EE4ORtHa2kpG7McychiMxp4aiqKlpUU2ktF09NKI2nEykjd8RzXy9NX/b7JWjkRUI+feOPryFbXjZCQQnFCMOJDnq37snVUPI7HpbKJ+FR6XJyst3wKLsQlrhFyBkdinmJGJSERevha7E1SerMC1Q09k1Pb76Wnx3K3veKyoLw6m9erIBKLR2IZGW3yxzYGCYhtSDzkGfLayzgWMtI9/WhNyKEjrCPJD89TUlLzF00+PslLIypPrf9HQpH1ckMbzlTWIsLJMT8d+enQWsTrVrGTWf/CfHhXJRGbdda41OSkfA7q6utSDkcXhYnPFgfwiK9Jv9gtJkoH0pl6uQVqUjfjBSHtUVEqUX2TBiWa22yb5OpHe1MO5SYO0Eo6K2sOzXCIyY+MDMmsbkzJneDkCDTETNq5BWgmHZ/11Ql5Fqpmc6kswsSvncQzRmFR25czxX0w0wTT+dZ0QXbBUM3Y2qawwFxbjdF0jUtgl3FC5KIbFZtY28LHEQXuVkgn9BWt0dHSfKyc/ULt5HWlSydmRDeV6K5DN/k2nrn7CJx7tyAR6pnfZr7/NYnw4X2jhY2gscRAXN8G4SYO0Eq6cB13CbS5PPDv0RURKX0dpNjMhMna+QAY90zvqoxjFQDEZYBzERZzETRqkpV7Cw/gH/KVHP/Sc3GsAAAAASUVORK5CYII=" InformativeScreenshot="aa5fb183d2f06d91683f00d4871f8c35.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                                          </uix:NClick.Target>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </uix:NClick>
+                                      </ActivityAction>
+                                    </Catch>
+                                  </TryCatch.Catches>
+                                </TryCatch>
+                                <Assign sap:VirtualizedContainerService.HintSize="438,105" sap2010:WorkflowViewState.IdRef="Assign_137">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[intCount]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[intCount + 1]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </ui:InterruptibleDoWhile.Body>
+                          </ui:InterruptibleDoWhile>
+                          <Assign sap:VirtualizedContainerService.HintSize="506,114" sap2010:WorkflowViewState.IdRef="Assign_117">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_strPathDMR]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["C:\Users\" + Environment.UserName + "\Downloads\"+strNomeFicheiroDMR + ".txt"]</InArgument>
+                            </Assign.Value>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Assign>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into DMR.txt" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="506,250" sap2010:WorkflowViewState.IdRef="NTypeInto_20" InteractionMode="HardwareEvents" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Text="[out_strPathDMR]" Version="V1">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/525912014" CVScreenId="8aa4dcfa-5e3f-494a-b5a9-3bc91854ca76" CvElementArea="130, 425, 1055, 24" CvType="InputBox" DesignTimeRectangle="136, 429, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="d8ab207d-1e53-4d02-b77b-780730b3c1b5" InformativeScreenshot="c721fa51dbe262e7c2452d9b55983266.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="8aa4dcfa-5e3f-494a-b5a9-3bc91854ca76" CvTextArea="32, 431, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 426, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' text='Nome de ficheiro:' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' text='Nome de ficheiro:' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="292792dd-811b-4f6d-976f-d5eed6c33f71" SearchSteps="Selector, FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NTypeInto>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Salvar" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="506,189" sap2010:WorkflowViewState.IdRef="NClick_62" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/525912014" CVScreenId="c38fa313-d297-4064-83b9-154ad4bc603e" CvElementArea="987, 494, 88, 26" CvTextArea="1009, 500, 44, 12" CvTextArgument="Guardar" CvType="Button" DesignTimeRectangle="987, 494, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' aaname='Guardar' cls='Button' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' aaname='Guardar' cls='Button' check:text='Guarda&amp;amp;r' /&gt;" Guid="8ed22876-d099-45cc-948d-af706c5938b0" InformativeScreenshot="5b02c5d3a45bd90a485fbacbdb4ad1fa.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="c38fa313-d297-4064-83b9-154ad4bc603e" CvElementArea="1087, 494, 88, 26" CvTextArea="1107, 500, 48, 12" CvTextArgument="Cancelar" CvType="Button" DesignTimeRectangle="1087, 494, 88, 26" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' check:text='Cancelar' /&gt;" Guid="0173377c-06dd-49ea-b567-eeb6be123cf3" SearchSteps="Selector, FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click '&amp;Yes'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="506,189" sap2010:WorkflowViewState.IdRef="NClick_65" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Timeout="2" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/515192634" CVScreenId="41fde442-7a46-4fdb-9db3-4e297049576d" CvElementArea="206, 100, 68, 23" CvTextArea="229, 105, 21, 12" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="206, 100, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="ed6d6852-6d6c-48c2-aaed-52fffcb4553f" InformativeScreenshot="861d8e97e4bde864f2c8d1e938b75cf1.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Confirmar Guardar Como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="41fde442-7a46-4fdb-9db3-4e297049576d" CvElementArea="281, 100, 67, 22" CvTextArea="302, 105, 23, 12" CvTextArgument="Nao" CvType="Button" DesignTimeRectangle="280, 100, 68, 23" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Não' cls='Button' title='&amp;amp;Não' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Não' cls='Button' title='&amp;amp;Não' check:text='&amp;amp;Não' /&gt;" Guid="5ddfe88b-0ed6-4bca-b27b-79c9fbfad8cb" SearchSteps="Selector, FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <Assign sap:VirtualizedContainerService.HintSize="506,105" sap2010:WorkflowViewState.IdRef="Assign_125">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Boolean">[boolDownloadDMR]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_148">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="612,22" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="Sequence_158">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[new BusinessRuleException(&quot;Erro ao obter ficheiro DMR&quot;)]" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="Throw_12" />
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+              <TryCatch DisplayName="Try Catch download DRI" sap:VirtualizedContainerService.HintSize="646,2522" sap2010:WorkflowViewState.IdRef="TryCatch_7">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch.Try>
+                  <If Condition="[out_strValorDRI &lt;&gt; &quot;---&quot;]" DisplayName="download DRI" sap:VirtualizedContainerService.HintSize="536,2269" sap2010:WorkflowViewState.IdRef="If_41">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="502,2106" sap2010:WorkflowViewState.IdRef="Sequence_149">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="DRI" sap:VirtualizedContainerService.HintSize="468,2046" sap2010:WorkflowViewState.IdRef="Sequence_140">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NHover DisplayName="Hover Salários" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NHover_1" InteractionMode="DebuggerApi" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NHover.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/377649736" CVScreenId="cde17149-50f0-48fd-b7b0-cf7674b873c5" CvElementArea="915, 166, 105, 49" CvTextArea="938, 183, 59, 14" CvTextArgument="SALARIOS" CvType="Button" DesignTimeRectangle="930, 183, 77, 18" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='Salários' shadowhostid='main_menu' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl aaname='Salários' shadowhostid='main_menu' tag='SPAN' type='' class='title-wrapper' check:innerText='SALÁRIOS' /&gt;" Guid="4ed018c6-0b7f-4b39-b210-35ea0f8b93dc" InformativeScreenshot="8da9e8933143433f5725fad02e7a421d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NHover.Target>
+                          </uix:NHover>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Declarações - DMR/DRI" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_64" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/377649736" CVScreenId="649825a9-24f5-4bef-99bc-753379586a70" CvTextArea="976, 320, 136, 16" CvTextArgument="Declaracoes - DMR/DRI" CvType="Text" DesignTimeRectangle="973, 316, 236, 23" DesignTimeScaleFactor="1" ElementType="ListItem" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl css-selector='div&amp;gt;ul&amp;gt;li&amp;gt;ul&amp;gt;li' idx='12' shadowhostid='main_menu' tag='LI' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl id='main_menu' shadowhostid='' tag='TOC-MENU' /&gt;&lt;webctrl type='' class='' shadowhostid='main_menu' tag='LI' aaname='                                                                                                                                                                                ' check:innerText='Declarações - DMR/DRI' /&gt;" Guid="4327c52c-814c-495b-bfe4-7d90004b12c2" InformativeScreenshot="54d21774a0cafe6a0df1c7f4323856cd.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click DRI" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_58" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app10.toconline.pt/chores/entity-payroll?year=2024&amp;show=1" DesignTimeRectangle="646, 494, 131, 32" FullSelectorArgument="[&quot;&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl idx='&quot; + strIdxDRI + &quot;' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' /&gt;&quot;]" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-ENTITY-CHORES' /&gt;&lt;webctrl shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl type='' shadowhostid='moac' tag='VAADIN-GRID-CELL-CONTENT' class='' aaname='                        ' check:innerText='284,95' /&gt;" Guid="88e7dd29-97ad-4a18-bef5-86556b05c454" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAIcAAAAkCAYAAACjbylKAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAP6SURBVHhe7ZvPSxtBFMf9B+NlU1CEiNQeDAUtVAs1hXqoPTQUYkAi1PSgh1ooERJ7sFAMiCBZKRGrBYmIQtlSCIgLNSB++97MbOqPrM1qk2bxfeAddt5m9vD9zps3yaYLguCDmEPwRcwh+CLmEHwRcwi+3MgcjuNge3sbGxsbsG1bokOD9WGdWK+bEMgcJycn6mF7e3s4Pj7G2dmZyQidCOvDOrFerBvrF4RA5riNC4X/i1ftg9C0OXhydqAQXli/IIu7aXOw67hECeGF9QtSPZo2Bzc30mOEG9aPdWyWps3B3a8QfoLoKOa4Y4g52oFbwdKrOKKRCLojFvqfzqF8ZHKEuzmHRMyiXATRvlGkVxs1glUUn+t7Ml/M0CXc3QKSD3vUc3ierF01GeJLRn32YmRQNulGiDlajoOlxyxEDIn5ApZSw9okz5ZJbqK6jARfD4xjLp/Dy/tsgBjmdtWH67irSWMuH3P8KGDM8uYpIP1Iz5P9ptPu5wm67sFYKoPMjBcrONTphog5Wg2LxqKmSmbAQW6YRTar1qzokUVTLewpdT2WP1c9fpWRGYigt69H5RqZo/pxVOWSqzU9cLSCCbqOzuja4CwOU34USz/VZVOIOdqNu4Ykr3CvchzmECcRe8k8Ll1W5uMkYg+yXzmp2Xkbo4owi+KiNkAjc9SosnCuf5rmOaUBmleZ8klBPac8zYaMIT5ktq+hJJavKxuEmKOdnNIW84TEsWgFfzdjxGF+FL0spIn42x1lFMX+ApnHoorgwqH7/MxRn9ubx7L0NvR8heZyUV5MIvEoiVyxhGJ+CiNqC5rFDhvJBzFHu6iLFyNx69LXe4Xo8CTee72CNYjsJm8P+jNREphX/7XmYE5rcL6VYK/vwNldwAO619tWLmOn2ERk0h9moAFijnbgZwziiuBejzJNom5m6k3o5bjQk1zBJfG5P6GKs8YmO0CRG9D3Jb2VEWKOjuBPuY/T6cBe55Wto0JK1db0KcSrHNmn1F/wvR8OSOMDlM/dv5weVLnEuxLK30n0/RV16ijum0cdlZGbmcKE6Sv6yWDaijWsveYxCyMpOjHNj6Of8t0Pc3Ja+b/QSYOFaBC6Wrio5JOI92lBu+/RkfcNrfAGvcCVKqNOOhYym+baVJ1obBzpTxXdmHqcUvVIU2/DvYb6rmUW9l9OLmKOEKNOKNYkiue+UPuXiDlCSxXFF1Rlru09boeYQ/ClJeaQn+zDT8t+speXfcJPy172kdcEw0/LXhNk2HVBJhc6B9YtSNVgAplD/poQLlgf1on1Yt1a+tcED8+F3Nxw9yvRmcH63Kba38gcwt1AzCH4IuYQfBFzCL50bW1tQULiamzhN13od4Tc/SA5AAAAAElFTkSuQmCC" InformativeScreenshot="b9d11759328989cb5a6a64b823606ee6.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline - Salários - Processamento - Declarações - DMR/DRI' /&gt;" SearchSteps="Selector, Image" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Histórico" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_59" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll" CVScreenId="3b04edf8-3f5d-4993-9b5a-0b2afb267478" CvTextArea="963, 809, 273, 15" CvTextArgument="HISTORICO E DOCUMENTOS ARQUIVADOS" CvType="Text" DesignTimeRectangle="964, 810, 271, 17" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='EXECUTE-CHORE-WIZARD' /&gt;&lt;webctrl parentid='wizardPrevButton' shadowhostid='' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='EXECUTE-CHORE-WIZARD' /&gt;&lt;webctrl parentid='wizardPrevButton' shadowhostid='' tag='SPAN' type='' class='wizard-text' aaname='Histórico e documentos arquivados' check:innerText='HISTÓRICO E DOCUMENTOS ARQUIVADOS' /&gt;" Guid="6ee89fed-111f-4f87-9163-c7a284cd04b8" InformativeScreenshot="7816c0203f3e12151aede8c6afbadbce.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Download" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_60" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/377649760" DesignTimeRectangle="1882, 284, 30, 30" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' type='' class='' aaname='' /&gt;" Guid="a55ddc8a-2722-40ea-9784-c5991e672022" InformativeScreenshot="db42158cbca6a5ee1c5e928e71c401a5.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_139">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">[intCount]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">0</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[intCount &lt;&gt; 3]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="434,57" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_3">
+                            <ui:InterruptibleDoWhile.Body>
+                              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="472,582" sap2010:WorkflowViewState.IdRef="Sequence_177">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="438,417" sap2010:WorkflowViewState.IdRef="TryCatch_8">
+                                  <TryCatch.Try>
+                                    <uix:NGetText DelayBefore="1" DisplayName="Get Text 'Nome de ficheiro'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NGetText_11" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" TextString="[strNomeFicheiroDRI]" Version="V3">
+                                      <uix:NGetText.Target>
+                                        <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/515192634" CVScreenId="ca902914-0381-4901-8308-fd9e6bd762ca" CvElementArea="131, 425, 1054, 24" CvType="InputBox" DesignTimeRectangle="136, 429, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="5f6a7b60-57c2-4b90-9b0a-cefbd2be6503" InformativeScreenshot="96986533838f3274886877947072f300.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                          <uix:TargetAnchorable.Anchors>
+                                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                              <uix:Target CVScreenId="ca902914-0381-4901-8308-fd9e6bd762ca" CvTextArea="32, 431, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 426, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="83562d0c-080c-4f5c-b2a4-5837780d37fb" SearchSteps="Selector, FuzzySelector, CV" />
+                                            </scg:List>
+                                          </uix:TargetAnchorable.Anchors>
+                                        </uix:TargetAnchorable>
+                                      </uix:NGetText.Target>
+                                    </uix:NGetText>
+                                  </TryCatch.Try>
+                                  <TryCatch.Catches>
+                                    <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404,22" sap2010:WorkflowViewState.IdRef="Catch`1_9">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ActivityAction x:TypeArguments="s:Exception">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                        </ActivityAction.Argument>
+                                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Download" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="334,157" sap2010:WorkflowViewState.IdRef="NClick_70" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                                          <uix:NClick.Target>
+                                            <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/377649760" DesignTimeRectangle="1882, 284, 30, 30" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TOC-APP' /&gt;&lt;webctrl shadowhostid='' tag='TOC-CHORE-LOG' /&gt;&lt;webctrl id='moac' shadowhostid='' tag='CASPER-MOAC' /&gt;&lt;webctrl shadowhostid='moac' tag='CASPER-EPAPER' /&gt;&lt;webctrl id='download' shadowhostid='' tag='CASPER-ICON-BUTTON' /&gt;&lt;webctrl shadowhostid='download' tag='INK-RIPPLE' type='' class='' aaname='' /&gt;" Guid="e548cbe3-cf4b-439c-8149-bd93936b3836" InformativeScreenshot="680d67f21e99c8dc32493c7e5b33c345.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='TOConline*' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                                          </uix:NClick.Target>
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </uix:NClick>
+                                      </ActivityAction>
+                                    </Catch>
+                                  </TryCatch.Catches>
+                                </TryCatch>
+                                <Assign sap:VirtualizedContainerService.HintSize="438,105" sap2010:WorkflowViewState.IdRef="Assign_138">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[intCount]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[intCount + 1]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </ui:InterruptibleDoWhile.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:InterruptibleDoWhile>
+                          <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_118">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_strPathDRI]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["C:\Users\" + Environment.UserName + "\Downloads\"+strNomeFicheiroDRI + ".txt"]</InArgument>
+                            </Assign.Value>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Assign>
+                          <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into DRI.txt" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,250" sap2010:WorkflowViewState.IdRef="NTypeInto_21" InteractionMode="HardwareEvents" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Text="[out_strPathDRI]" Version="V1">
+                            <uix:NTypeInto.Target>
+                              <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/515192634" CVScreenId="ca902914-0381-4901-8308-fd9e6bd762ca" CvElementArea="131, 425, 1054, 24" CvType="InputBox" DesignTimeRectangle="136, 429, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="13d20e77-7e11-48a4-93eb-6edb9edcad1b" InformativeScreenshot="ec05acdd37e35e102df011ddb8895f06.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="ca902914-0381-4901-8308-fd9e6bd762ca" CvTextArea="32, 431, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 426, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="61a124ab-96a5-4cee-9dc5-0b57cc5822ea" SearchSteps="Selector, FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NTypeInto.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NTypeInto>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Salvar" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_61" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/515192634" CVScreenId="ca902914-0381-4901-8308-fd9e6bd762ca" CvElementArea="987, 494, 88, 26" CvTextArea="1009, 500, 44, 12" CvTextArgument="Guardar" CvType="Button" DesignTimeRectangle="987, 494, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' check:text='Guarda&amp;amp;r' /&gt;" Guid="fb0bbe92-2859-4923-913a-8ccb5699683c" InformativeScreenshot="befb9122e74f0aa57c7466762eaffe7d.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="ca902914-0381-4901-8308-fd9e6bd762ca" CvElementArea="1087, 494, 88, 26" CvTextArea="1107, 500, 48, 12" CvTextArgument="Cancelar" CvType="Button" DesignTimeRectangle="1087, 494, 88, 26" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' check:text='Cancelar' /&gt;" Guid="ce465c04-cb6d-47e3-93d4-580456a5c779" SearchSteps="Selector, FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click '&amp;Yes'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NClick_67" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="650e918d-0b09-4394-9260-9396da7361a0" Timeout="2" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="app10.toconline.pt/chores/entity-payroll/log/515192634" CVScreenId="018e255b-4563-4b89-8ac8-8f7361cbc3a8" CvElementArea="206, 100, 68, 23" CvTextArea="229, 105, 21, 12" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="206, 100, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Sim' cls='Button' title='&amp;amp;Sim' check:text='&amp;amp;Sim' /&gt;" Guid="f8b75f5d-d52f-4ee9-a875-85dab73f1d12" InformativeScreenshot="861d8e97e4bde864f2c8d1e938b75cf1.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Confirmar Guardar Como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="018e255b-4563-4b89-8ac8-8f7361cbc3a8" CvElementArea="281, 100, 67, 22" CvTextArea="302, 105, 23, 12" CvTextArgument="Nao" CvType="Button" DesignTimeRectangle="280, 100, 68, 23" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Não' cls='Button' title='&amp;amp;Não' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Confirmar Guardar Como' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Não' cls='Button' title='&amp;amp;Não' check:text='&amp;amp;Não' /&gt;" Guid="d5f8a3aa-06da-4b0b-9c74-a5ba719ce481" SearchSteps="Selector, FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_126">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Boolean">[boolDownloadDRI]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_150">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="540,22" sap2010:WorkflowViewState.IdRef="Catch`1_8">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="Sequence_159">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[new BusinessRuleException(&quot;Erro ao obter ficheiro DRI&quot;)]" sap:VirtualizedContainerService.HintSize="382,115" sap2010:WorkflowViewState.IdRef="Throw_13" />
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+              </TryCatch>
+            </Sequence>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAALwAAAC8CAYAAADCScSrAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAdnSURBVHhe7d17qBxnGcfxN42pxFJCW0UNWEpLLyQBxeSPgmiNLaX0Ar1S0opoRIm0VRQMiCBpjQYNDfHszJyztKEXGkoXcuZ9z0mCAUvwH/ESwYAXSihtBYmG1EtCEkxzevrO7vNH3H2b7GVm3Xee7wd+hJBknndnftkze5s1AAAAAAAAAAAAAAAAAAAAAAAAAID/q+0HLjMzdpXJ8rUXz55rzZaDH5B/CUQkmf+0Se1en7M+iwPknz7TpuFWypaACZfmX/Wlfee8Eg+T4yabvUW2CEyo1N3hy7rQVd5hc8Ikc6tly8CEKc6/U3ukq7SjJbMHZevAhEnz24OlHTXcy2MipfmWYGFHTWYfkwnABMlcFizs6NkqE4AJkrhmoKxlZJtMACYIhYcqFB6qUHioQuGhCoWHKhQeqlB4qELhoQqFhyoUHqpQeKhC4aEKhYcqFB6qUHioQuGhCoWHKhQeqlB4qELhoQqFhyoUHqpQeKhC4aEKhYcqFB6qVFf458JfkRNBiisf72gtlz2EWqmu8LHnlM9L7e+wQo1Q+IvlhEnsnbK3ED0K309Ot7/wDTVA4ftLYn9jFheXyF5DtCh8/2m4dbLXEC0KP0DyzbLXEC0K338SOyV7DdGi8INkRvYaokXhBwmFjx6FHyQUPnoUfpBQ+OhR+EFC4aNH4QcJhY8ehR8kFD56FH6QUPjoUfhBQuGjR+H7T2Z/JHsN0aLwAyTfIHsN0aLw/eY/ptlaIXsN0aLw/SVz35M9hqhR+Isnc/Om1VoqewxRo/AXyjmfn5lmc5nsLUSvusIf9TkUafb5bDMzdpXsJdRGdYXnQkyYQBQeqlB4qELhoQqFhyoUHqpQeKhC4aEKhYcqFB6qUHioQuGhCoWHKhQeqlB4qELhoQqFhyoUHqpQeKhC4aEKhYcqFB6qUHioQuGhCoWHKhQeqlB4qELhoQqFhyoUHqpQeKhC4aEKhYcqFB6qUHioQuGhCoWHKhQeqlB4qELhoQqFhyoUHqpQeKiiqfBbtlxisr1XXDTF30NN1b3wzeYyk+VPmDT/vV/T2a41vl/e8fmjz/fN9gOXyZZQC3UufGo/4XP4vDUNkzfN9Owa2SKiV9fCF6cmqT3Stabhkti3zXR+jWwZUatr4dN8V2BNwyexTraMqNWx8A230s8/17WeUfOuSWZvkAmIVh0Ln7iNgfWMnsR+UyYgWnUsfJb/MLCeMrJDJiBatbyHz58OrKeMzMgERIvCDxIKHz0KP0gofPQo/CCh8NFL7XTXQS0p7icyYfzSfGd4TSMmc5lMQLQquzfMGzJh/DL7THhNIyazP5UJiFZinwwe3NHTkgnjl9q5rrWUk8z+QCYgWon7bvDgjp7DMmH8Uvta11rKSea+IxMQrdR9LXhwR8+C2ek+KlPGp/MOyXfPW0d5yexXZAqileS3Bg9uKcm/LFPGJ8m/EV5LCUnc52QKotWcvzp4cEtJvkemjE9q9/Wuo6Q093xcpiBaxcfZUnu65+CWk3OmMX+TTKpeMrfaz1zoWkNZOWkWF5fIJESt8/G30EEePYndLVOqV/xECa2hnPxapiB6Vb1Q08mCabh1Mqk6DfcZP6uaB6udbJdJiF7q7g8c4PKS2Lf8Y4UPy7TyJbNX+Tlv9MwtM5m7S6YhelOtj/iDWuW9o4/bX8nlL1qtpX77v+idV2rOmWZrhUxELaT5bwMHuuT4c+wdreUycXTFJTSqelX1f/NLmYjaSO23uw5yVflV+yfKqNJ9HxvPf1KfzG2SqaiNzgefq3pKrztHfR4e6mm+4t9k+Rf9KdKxrm1WlbPtxwiooSR/NXDAq8yhdnn7Oc1pzn/I//0v+XvbP3Rto+rMyQpQO1l+b+CAjyOn2g9qU/eUz6P+9/e0074nt1tNZn/uf63qxbELJ7O3yd5B7RSnC6n9c89B15vfyZ5BbVX37skY86DsFdTW1P4P+tK/Hjj4ulI8Viie44cCib0vWAJNaeSfl70BFVJ7oKcEauJekb0ANTpvtT3TW4ba59/tzwhAodR9K1CIeiezj8ithzrtVzXdfLAYdUySPy+3HGoVH8RO7V97ylG3JPZPZpe7XG41VOucz/+rpyS1iTtmpvLr5NYCXurW+3vB/4YLE3VOm2zuZrmVwHnSfIMvSPGVjqHixJhT/jbdLrcOCEhm7/ZFqcPTlSfN9NwX5FYBF1DcKxaFCRcphvzDZPlauTVAHzJ3oy9O8W3VoUJNcg7xnasYTvE0XnGV4HCxJi/Flz+0WpfK6oEhZe6h9lN7oZJNRv5mGvkDslqgBM+2rqzw63OGzUJ7TbyghMpMzX7SF604zan4OjcXzELnLRH5p2RVQMWKF3MS63z5xvm8/Rk/c7eZnl0jqwDGrLjEdJpv9mX8S1c5S0xxMVj3ePu0CpgYM/PXd76woH2V3+O9xe07fzeZfdmfn2/kveuIR/udmG69P9/e5Eu8zSf1RX7R/5pLXvCnKIn/T/Jjk+Vf93/22UovygoAAAAAAAAAAAAAAAAAAAAAACJkzHv12kX98/Y0SwAAAABJRU5ErkJggg==" InformativeScreenshot="0e705c7058f68a17ded7bd29ef364dc3.jpg" Selector="&lt;html app='chrome.exe' title='TOConline*' /&gt;" Url="https://app3.toconline.pt/*" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

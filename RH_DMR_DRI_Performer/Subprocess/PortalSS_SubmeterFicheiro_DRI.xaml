@@ -1,0 +1,638 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="PortalSS_SubmeterFicheiro_DRI" this:PortalSS_SubmeterFicheiro_DRI.in_intAno="0" this:PortalSS_SubmeterFicheiro_DRI.in_intMes="0" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_strStatusDRI" Type="OutArgument(x:String)" />
+    <x:Property Name="in_strPathDRI" Type="InArgument(x:String)" />
+    <x:Property Name="out_strFileComprovativo" Type="OutArgument(x:String)" />
+    <x:Property Name="in_strNIF" Type="InArgument(x:String)" />
+    <x:Property Name="in_intAno" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_intMes" Type="InArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1161,3743</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>PortalSS_SubmeterFicheiro_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="PortalSS_SubmeterFicheiro_DRI" sap:VirtualizedContainerService.HintSize="2476,3036" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strNomeFicheiro" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolCaminhoFicheiro" />
+      <Variable x:TypeArguments="x:String" Name="strResultadoCaminhoFicheiro" />
+      <Variable x:TypeArguments="x:Int32" Name="intCount">
+        <Variable.Default>
+          <Literal x:TypeArguments="x:Int32" />
+        </Variable.Default>
+      </Variable>
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="608,173" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Submeter Ficheiro DRI no PortalSS&quot;]" />
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="608,2840" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: Segurança Social Direta" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="570,2589" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" OpenMode="Never" ScopeGuid="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V2" WindowResize="Maximize">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="536,2332" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Selecionar'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="502,225" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Timeout="3" Version="V3">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=-1" CVScreenId="3d134335-675e-4afc-9382-8eda8a4358e9" CvElementArea="357, 749, 142, 55" CvTextArea="383, 768, 90, 15" CvTextArgument="Selecionar" CvType="Button" DesignTimeRectangle="721, 530, 82, 24" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl id='wizardForm:fileUploadComponent_label' tag='SPAN' aaname='Selecionar' innertext='Selecionar' visibleinnertext='Selecionar' /&gt;" FuzzySelectorArgument="&lt;webctrl id='wizardForm:fileUploadComponent_label' tag='SPAN' aaname='Selecionar' innertext='Selecionar' visibleinnertext='Selecionar' type='' class='ui-button-text ui-c' check:text='Selecionar' /&gt;" Guid="77f02c24-a1a4-4e4f-b1fd-1e346d836d13" InformativeScreenshot="cefa0ead04e6371d95600840c69d2009.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                      <uix:TargetAnchorable.Anchors>
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                          <uix:Target CVScreenId="41e5c449-be6c-4efc-bba0-481cd18034bd" CvElementArea="842, 514, 127, 56" CvTextArea="871, 534, 70, 19" CvTextArgument="Entregar" CvType="Button" DesignTimeRectangle="871, 530, 69, 24" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Entregar' parentid='wizardForm:fileUploadComponent' tag='SPAN' innertext='Entregar' visibleinnertext='Entregar' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Entregar' parentid='wizardForm:fileUploadComponent' tag='SPAN' innertext='Entregar' visibleinnertext='Entregar' type='' class='ui-button-text ui-c' check:text='Entregar' /&gt;" Guid="c3213edc-0619-4fc4-bb28-a8e731ed4a83" SearchSteps="Selector, FuzzySelector, CV" />
+                        </scg:List>
+                      </uix:TargetAnchorable.Anchors>
+                    </uix:TargetAnchorable>
+                  </uix:NClick.Target>
+                  <uix:NClick.VerifyOptions>
+                    <uix:VerifyExecutionOptions DisplayName="Etiqueta '&amp;Nome de ficheiro'" Mode="Appears" Retry="True">
+                      <uix:VerifyExecutionOptions.Target>
+                        <uix:TargetAnchorable BrowserURL="seg-social.pt/ptss/gr/entrega/registarFicheiroDR" CVScreenId="f43f19a1-2c06-4dc5-ae3b-fa0d166f0327" CvTextArea="137, 470, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="138, 469, 95, 15" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='1090' title='&amp;amp;Nome de ficheiro:' /&gt;" Guid="d3293aee-6c42-4e09-b81a-f93a59dc5fe8" InformativeScreenshot="362c2d2753fe06a10786ddedced586f9.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Abrir' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target CVScreenId="f43f19a1-2c06-4dc5-ae3b-fa0d166f0327" CvElementArea="987, 464, 189, 25" CvType="InputBox" DesignTimeRectangle="987, 465, 188, 23" ElementType="DropDown" FullSelectorArgument="&lt;wnd ctrlid='1136' /&gt;" Guid="6b1b00cb-a885-45d7-9a2d-9a9279826daf" SearchSteps="Selector, CV" />
+                              <uix:Target CVScreenId="f43f19a1-2c06-4dc5-ae3b-fa0d166f0327" CvElementArea="987, 494, 89, 26" CvTextArea="1016, 500, 29, 12" CvTextArgument="Abrir" CvType="Button" DesignTimeRectangle="987, 494, 88, 26" ElementType="Button" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Abrir' matching:ctrlid='fuzzy' fuzzylevel:ctrlid='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' check:text='&amp;amp;Abrir' /&gt;" Guid="ccef7df2-902e-4a6f-b33f-618f8e64f861" SearchSteps="FuzzySelector, CV" />
+                              <uix:Target CVScreenId="f43f19a1-2c06-4dc5-ae3b-fa0d166f0327" CvElementArea="1087, 494, 88, 26" CvTextArea="1107, 500, 48, 12" CvTextArgument="Cancelar" CvType="Button" DesignTimeRectangle="1087, 494, 88, 26" ElementType="Button" FuzzySelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' matching:ctrlid='fuzzy' fuzzylevel:ctrlid='0.0' matching:title='fuzzy' fuzzylevel:title='0.0' check:text='Cancelar' /&gt;" Guid="c1bbd9b7-aa4b-4e08-858b-78f206dc3987" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:VerifyExecutionOptions.Target>
+                      <uix:VerifyExecutionOptions.Timeout>
+                        <InArgument x:TypeArguments="x:Double" />
+                      </uix:VerifyExecutionOptions.Timeout>
+                    </uix:VerifyExecutionOptions>
+                  </uix:NClick.VerifyOptions>
+                </uix:NClick>
+                <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Abrir" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="502,857" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" OpenMode="Never" ScopeGuid="0aaaffde-dd16-45a6-837b-637e17606ce8" Version="V2">
+                  <uix:NApplicationCard.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,494" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into '&amp;Nome de ficheiro'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,250" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Text="[in_strPathDRI.Replace(&quot;(1)&quot;,&quot;&quot;).Replace(&quot; &quot;,&quot;&quot;).Trim]" Version="V3">
+                          <uix:NTypeInto.Target>
+                            <uix:TargetAnchorable BrowserURL="seg-social.pt/ptss/gr/entrega/registarFicheiroDR" CVScreenId="8805c4e0-df34-47bb-a1e3-a413d9397aed" CvElementArea="237, 464, 739, 25" CvType="InputBox" DesignTimeRectangle="242, 470, 713, 15" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;" Guid="6acb6f3c-b3b6-45af-bfce-ab31640f022b" InformativeScreenshot="660f15044b10ee0f51b462a097133a5e.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Abrir' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                              <uix:TargetAnchorable.Anchors>
+                                <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                  <uix:Target CVScreenId="8805c4e0-df34-47bb-a1e3-a413d9397aed" CvTextArea="137, 470, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="138, 469, 95, 15" ElementType="Text" FullSelectorArgument="&lt;wnd ctrlid='1090' title='&amp;amp;Nome de ficheiro:' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1090' title='&amp;amp;Nome de ficheiro:' check:text='&amp;amp;Nome de ficheiro:' /&gt;" Guid="e644afca-9bea-4182-90c0-ebbc39febbf2" SearchSteps="Selector, FuzzySelector, CV" />
+                                </scg:List>
+                              </uix:TargetAnchorable.Anchors>
+                            </uix:TargetAnchorable>
+                          </uix:NTypeInto.Target>
+                        </uix:NTypeInto>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'unchecked'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,182" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="seg-social.pt/ptss/gr/entrega/registarFicheiroDR" CVScreenId="8805c4e0-df34-47bb-a1e3-a413d9397aed" CvElementArea="987, 494, 88, 25" CvTextArea="1016, 500, 29, 12" CvTextArgument="Abrir" CvType="Button" DesignTimeRectangle="987, 494, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Abrir' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='&amp;amp;Abrir' check:text='&amp;amp;Abrir' /&gt;" Guid="fea92e93-7727-40a7-bd0b-01edcb55a923" InformativeScreenshot="24f8ea005817d668dee51bebe20d1305.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Abrir' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                              <uix:TargetAnchorable.Anchors>
+                                <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                  <uix:Target CVScreenId="8805c4e0-df34-47bb-a1e3-a413d9397aed" CvElementArea="1087, 494, 88, 26" CvTextArea="1107, 500, 48, 12" CvTextArgument="Cancelar" CvType="Button" DesignTimeRectangle="1087, 494, 88, 26" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='2' title='Cancelar' check:text='Cancelar' /&gt;" Guid="e8cb4a0f-3465-47f4-925d-e02abe2a557c" SearchSteps="Selector, FuzzySelector, CV" />
+                                </scg:List>
+                              </uix:TargetAnchorable.Anchors>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                      </Sequence>
+                    </ActivityAction>
+                  </uix:NApplicationCard.Body>
+                  <uix:NApplicationCard.TargetApp>
+                    <uix:TargetApp Area="0, 0, 1200, 720" FilePath="C:\Program Files\Google\Chrome\Application\chrome.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKsSURBVDhPZdPLTxNRFAbw2WEkUYLRIEGsQEkptp0+NITntKAFgUDUlYmYGI0r/wAVdOuKKTZQQZ4+Y8LShRGxIBRoTBhdsbMG6AN5tIBGw0zv553bgRQ5yS/fnd57TiYzU+7/WhUcQsxp96y47KEVlwM/XQ4SczqkmGAfigq8Tjt2sEICnxUTHCJtBiPYSVSwIV2khqq2iepZrS1V6g8RwSZFa2ysia7pYSs9bCUsq3gSTrNcaZH2DYlU8yLdQLrlSmo3K8xkqcKMpUoLWFKLFWaRNfNvWnUjt6rYJp1M6AaiV+vxd/4LlpcS2PpDQOJ+JKVmKEEbSVLKnBXJoJXIs7zA8a9ah9y+Jiw4LVgsNyF8xc0a7wz9wrlHCeaabxvhtQSU+XrIsyYos2bKROSZsx7O8rxF4l+04PHdKvwoK8XvyXE0dW7C9jBBxffcHtwGSQShzBg1JYQKcabhZphGmkhZ7yXM1VoQjidh6dhg+I44pWbqenk1DjlQDCWgJ3JAD3laD+7sYCNKNTfbBbK4GIepfQOmB+sUTXXNrjfY81CmCzRnGM7Y3xAyDjSQkv4G0DWCkW+48WwTxvvre0qpy94EyNp7KFP5mlOQp/IkrqTXLRr63DD01TOu121YiG2i1RuH4d4a00YHLsS2IAfPQ57MpU5C+azKHeIMvjqh2HcBxU8vYjedL69j7HuA3bI6bC78FV3vGmnjCSiUPHGcgT8n9WkX9dSJhT21hCYp6q6DqrC7lqjUdXUffUMfcqBMHKON2ZD92UhOZKc+JLV0opBV4HVKBV4XCik1mSdOlgOjeij+o0T2H4H8iZHgz9r/f1CH6LoEj84jgOYuUukrpw2ZmsOQxzM9B5rTiw7SUcOnxRopv7OavB3Nw854RmjnY4ZHHjskaMe04rh/A+kk+qOwHW8AAAAASUVORK5CYII=" InformativeScreenshot="a10e38397e860b41bc08a8c486a18446.png" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Abrir' /&gt;" />
+                  </uix:NApplicationCard.TargetApp>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uix:NApplicationCard>
+                <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Entregar'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                  <uix:NClick.Target>
+                    <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=-1" CVScreenId="4577831a-43ea-46e5-af52-39ce871247ae" CvElementArea="512, 544, 126, 55" CvTextArea="540, 563, 72, 18" CvTextArgument="Entregar" CvType="Button" DesignTimeRectangle="868, 530, 69, 24" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Entregar' parentid='wizardForm:fileUploadComponent' tag='SPAN' innertext='Entregar' visibleinnertext='Entregar' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Entregar' parentid='wizardForm:fileUploadComponent' tag='SPAN' innertext='Entregar' visibleinnertext='Entregar' type='' class='ui-button-text ui-c' check:text='Entregar' /&gt;" Guid="d9dfa0ff-978a-4217-a9bd-7e7d42ec7d8f" InformativeScreenshot="cf0ed3f4b934f7cd35582e4c2fd0f3ec.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                      <uix:TargetAnchorable.Anchors>
+                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                          <uix:Target CVScreenId="4577831a-43ea-46e5-af52-39ce871247ae" CvElementArea="512, 544, 126, 55" CvTextArea="540, 563, 72, 18" CvTextArgument="Entregar" CvType="Button" DesignTimeRectangle="846, 517, 119, 50" ElementType="Button" FuzzySelectorArgument="&lt;webctrl parentid='wizardForm:fileUploadComponent' tag='BUTTON' type='button' class='ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left ui-fileupload-upload' aaname='Entregar' check:innerText='Entregar' /&gt;" Guid="589028fa-8664-411d-a777-fbaf89d02f3b" SearchSteps="FuzzySelector, CV" />
+                        </scg:List>
+                      </uix:TargetAnchorable.Anchors>
+                    </uix:TargetAnchorable>
+                  </uix:NClick.Target>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </uix:NClick>
+                <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[String.IsNullOrEmpty(out_strStatusDRI) Or intCount &lt;&gt; 3]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="502,500" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_2">
+                  <ui:InterruptibleDoWhile.Body>
+                    <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="468,354" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NGetText DelayBefore="3" DisplayName="Get Text 'Estado'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NGetText_8" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" TextString="[out_strStatusDRI]" Version="V3">
+                        <uix:NGetText.Target>
+                          <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3544" CVScreenId="5a6a1d41-926a-4b37-8a80-c36702ed7ecf" CvTextArea="874, 731, 72, 20" CvType="AnyWordGroup" DesignTimeRectangle="874, 729, 72, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl class='erro' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl class='erro' type='' tag='SPAN' /&gt;" Guid="502216db-cfe3-462a-aa4d-9227fd4dfef0" InformativeScreenshot="39ad8bf78e46153dccf44ed5704b0406.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                            <uix:TargetAnchorable.Anchors>
+                              <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                <uix:Target CVScreenId="5a6a1d41-926a-4b37-8a80-c36702ed7ecf" CvTextArea="927, 700, 52, 16" CvTextArgument="Estado" CvType="Text" DesignTimeRectangle="927, 698, 52, 22" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='wizardForm:tabelaFicheirosCarregados:fileUploadColumnEstadoSubmissao' tableRow='1' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl parentid='wizardForm:tabelaFicheirosCarregados:fileUploadColumnEstadoSubmissao' type='' tag='SPAN' class='ui-column-title' aaname='Estado' check:innerText='Estado' /&gt;" Guid="f978287f-5dd9-45c6-bd15-07f5511ab6d4" SearchSteps="FuzzySelector, CV" />
+                              </scg:List>
+                            </uix:TargetAnchorable.Anchors>
+                          </uix:TargetAnchorable>
+                        </uix:NGetText.Target>
+                      </uix:NGetText>
+                      <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_5">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Int32">[intCount]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Int32">[intCount + 1]</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </ui:InterruptibleDoWhile.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InterruptibleDoWhile>
+                <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[out_strStatusDRI]" sap:VirtualizedContainerService.HintSize="502,449" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                  <Switch.Default>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[out_strStatusDRI]" />
+                  </Switch.Default>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Sequence x:Key="Rejeitado" DisplayName="Rejeitado" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="382,50" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                      <ui:CommentOut.Body>
+                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,807" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Ações'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,189" sap2010:WorkflowViewState.IdRef="NClick_15" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=2752" CVScreenId="ccd6904d-f7a2-439e-8500-51d369f1f38f" CvTextArea="1477, 861, 53, 19" CvTextArgument="Acoes" CvType="Text" DesignTimeRectangle="1477, 861, 53, 19" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Ações' parentname='wizardForm:tabelaFicheirosCarregados:0:menuAccoes_button' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Ações' parentname='wizardForm:tabelaFicheirosCarregados:0:menuAccoes_button' type='' tag='SPAN' class='ui-button-text ui-c' check:text='Ações' /&gt;" Guid="699d3f25-6e9f-4cc5-9e1a-5de85ee343f0" InformativeScreenshot="c750e227c4d243fa303351ef8952a315.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="ccd6904d-f7a2-439e-8500-51d369f1f38f" CvTextArea="1477, 861, 53, 19" CvTextArgument="Acoes" CvType="Text" DesignTimeRectangle="1479, 858, 51, 24" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='button' tag='BUTTON' class='ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left' aaname='Ações' check:innerText='Ações' /&gt;" Guid="fde31049-4151-40ba-8f88-11f2800d0d20" SearchSteps="FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Ver Erros'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,189" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3457" CVScreenId="3fad5c00-36ad-495a-8f16-9277d0361266" CvTextArea="1485, 909, 72, 15" CvTextArgument="Ver Erros" CvType="Text" DesignTimeRectangle="1475, 907, 137, 20" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Ver Erros' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Ver Erros' tag='A' type='' class='ui-menuitem-link ui-corner-all' check:innerText='Ver Erros' /&gt;" Guid="25c4214a-1e11-4774-9812-55212c6dde68" InformativeScreenshot="9224b230e29cebca71e0dbfb0d70e587.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="3" DisplayName="Click 'Expandir Ajudas'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,189" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3457" CVScreenId="564519e1-42e0-4adf-9d6c-3e97d8e770df" CvTextArea="1296, 641, 123, 20" CvTextArgument="Expandir Ajudas" CvType="Text" DesignTimeRectangle="1296, 639, 123, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl id='wizardForm:btnExpandirAjudas' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl id='wizardForm:btnExpandirAjudas' tag='A' type='' class='ui-commandlink ui-widget' aaname='Expandir Ajudas' check:innerText='Expandir Ajudas' /&gt;" Guid="773fdc6d-4f84-48b0-b5f9-8cba54714e1e" InformativeScreenshot="b66df2625948531f27be354afcb66623.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NGetText DelayBefore="1" DisplayName="Get Text 'Descricao do Erro'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,180" sap2010:WorkflowViewState.IdRef="NGetText_3" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" TextString="[out_strStatusDRI]" Version="V3">
+                            <uix:NGetText.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3457" CVScreenId="416c37b6-e3ab-4b52-814c-6a02e687ee7e" CvElementArea="360, 740, 1201, 158" CvType="InputBox" DesignTimeRectangle="365, 746, 1190, 144" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tableRow='3' tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='DIV' aaname='*' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='DIV' class='' /&gt;" Guid="ec177ecc-6677-4ff9-9c43-2889de071c6b" ImageBase64="" InformativeScreenshot="5c8efa0dc4761199f77af8e705c5516a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                            </uix:NGetText.Target>
+                          </uix:NGetText>
+                        </Sequence>
+                      </ui:CommentOut.Body>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:CommentOut>
+                  </Sequence>
+                  <Sequence x:Key="Aceite" DisplayName="Sucesso" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Ações'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="648,189" sap2010:WorkflowViewState.IdRef="NClick_8" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=2752" CVScreenId="ccd6904d-f7a2-439e-8500-51d369f1f38f" CvTextArea="1477, 861, 53, 19" CvTextArgument="Acoes" CvType="Text" DesignTimeRectangle="1477, 861, 53, 19" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Ações' parentname='wizardForm:tabelaFicheirosCarregados:0:menuAccoes_button' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Ações' parentname='wizardForm:tabelaFicheirosCarregados:0:menuAccoes_button' type='' tag='SPAN' class='ui-button-text ui-c' check:text='Ações' /&gt;" Guid="699d3f25-6e9f-4cc5-9e1a-5de85ee343f0" InformativeScreenshot="c750e227c4d243fa303351ef8952a315.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                              <uix:Target CVScreenId="ccd6904d-f7a2-439e-8500-51d369f1f38f" CvTextArea="1477, 861, 53, 19" CvTextArgument="Acoes" CvType="Text" DesignTimeRectangle="1479, 858, 51, 24" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='button' tag='BUTTON' class='ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left' aaname='Ações' check:innerText='Ações' /&gt;" Guid="fde31049-4151-40ba-8f88-11f2800d0d20" SearchSteps="FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                    <uix:NCheckState DisplayName="Check App State 'Extrato Resumo'" EnableIfNotExists="False" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="648,2154" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Timeout="1" Version="V3">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="604,1872" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Extrato Resumo'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="570,189" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/pesquisa/consultarDR?frawmenu=1&amp;dswid=-1" CVScreenId="48f0cded-6720-4ba3-89e2-b45862e7b7d4" CvTextArea="1518, 865, 144, 19" CvTextArgument="Extrato Resumo" CvType="Text" DesignTimeRectangle="1507, 863, 167, 20" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Extrato Resumo' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Extrato Resumo' tag='A' type='' class='ui-menuitem-link ui-corner-all imprimir' check:innerText='Extrato Resumo' /&gt;" Guid="eabd1264-f9f5-4222-9505-f4949099dc66" InformativeScreenshot="fe885fd8db98f840ecf8d8499a76bc72.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <Assign sap:VirtualizedContainerService.HintSize="570,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[out_strFileComprovativo]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">["C:\Users\" + Environment.UserName + "\Downloads\GPDRI"+in_strNIF+in_intAno.ToString+in_intMes.ToString+".pdf"]</InArgument>
+                            </Assign.Value>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Assign>
+                          <ui:InterruptibleDoWhile CurrentIndex="{x:Null}" Condition="[Not boolCaminhoFicheiro]" DisplayName="Do While" sap:VirtualizedContainerService.HintSize="570,1136" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1" MaxIterations="3">
+                            <ui:InterruptibleDoWhile.Body>
+                              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="536,990" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Nome de ficheiro'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="502,250" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="HardwareEvents" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Text="[out_strFileComprovativo]" Version="V1">
+                                  <uix:NTypeInto.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=8196" CVScreenId="06d69cdd-0784-4cd2-b040-45d29ba961ec" CvElementArea="130, 606, 1058, 24" CvType="InputBox" DesignTimeRectangle="136, 609, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="e9c357d5-1102-46f8-8274-456335d95642" InformativeScreenshot="f3cb71c99d49cbcf4c7c1dde16298d38.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                      <uix:TargetAnchorable.Anchors>
+                                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                          <uix:Target CVScreenId="06d69cdd-0784-4cd2-b040-45d29ba961ec" CvTextArea="32, 611, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 606, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="b11fcb9d-819e-4b55-a147-ed60724d810d" SearchSteps="Selector, FuzzySelector, CV" />
+                                        </scg:List>
+                                      </uix:TargetAnchorable.Anchors>
+                                    </uix:TargetAnchorable>
+                                  </uix:NTypeInto.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </uix:NTypeInto>
+                                <uix:NGetText DisplayName="Get Text 'File name'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NGetText_5" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" TextString="[strResultadoCaminhoFicheiro]" Version="V3">
+                                  <uix:NGetText.Target>
+                                    <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=8196" CVScreenId="06d69cdd-0784-4cd2-b040-45d29ba961ec" CvElementArea="130, 606, 1058, 24" CvType="InputBox" DesignTimeRectangle="136, 609, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="04c267e1-c5a6-495d-a6e5-2ff3d34462bb" InformativeScreenshot="84fd37d644e2133f494a38be610e79e3.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                      <uix:TargetAnchorable.Anchors>
+                                        <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                          <uix:Target CVScreenId="06d69cdd-0784-4cd2-b040-45d29ba961ec" CvTextArea="32, 611, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 606, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="9554decf-6058-49fd-9269-1e7cb58bf0c8" SearchSteps="Selector, FuzzySelector, CV" />
+                                        </scg:List>
+                                      </uix:TargetAnchorable.Anchors>
+                                    </uix:TargetAnchorable>
+                                  </uix:NGetText.Target>
+                                </uix:NGetText>
+                                <If Condition="[strResultadoCaminhoFicheiro.Equals(out_strFileComprovativo)]" sap:VirtualizedContainerService.HintSize="502,491" sap2010:WorkflowViewState.IdRef="If_1">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <If.Then>
+                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,165" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_2">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Boolean">[boolCaminhoFicheiro]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </Sequence>
+                                  </If.Then>
+                                  <If.Else>
+                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,165" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Boolean">[boolCaminhoFicheiro]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </Sequence>
+                                  </If.Else>
+                                </If>
+                              </Sequence>
+                            </ui:InterruptibleDoWhile.Body>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:InterruptibleDoWhile>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click Salvar" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="570,189" sap2010:WorkflowViewState.IdRef="NClick_10" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V1">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=8196" CVScreenId="06d69cdd-0784-4cd2-b040-45d29ba961ec" CvElementArea="987, 674, 88, 26" CvTextArea="1009, 680, 44, 14" CvTextArgument="Guardar" CvType="Button" DesignTimeRectangle="987, 674, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' check:text='unchecked' /&gt;" Guid="7ba2c471-c124-4089-973c-5ded51f48740" InformativeScreenshot="a00aa6a94f1ba36b6d3e4a262ad455e5.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click '&amp;Yes'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="570,182" sap2010:WorkflowViewState.IdRef="NClick_11" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Timeout="2" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app3.toconline.pt/chores/entity-payroll/log/378089708" CVScreenId="ddea5e24-6e5a-4573-b3f1-27be8c23f7c2" CvElementArea="206, 100, 68, 23" CvTextArea="229, 105, 20, 12" CvTextArgument="Yes" CvType="Button" DesignTimeRectangle="206, 100, 68, 23" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd cls='DirectUIHWND' /&gt;&lt;wnd cls='Button' automationid='CommandButton_6' /&gt;" FuzzySelectorArgument="&lt;wnd cls='DirectUIHWND' /&gt;&lt;wnd cls='Button' automationid='CommandButton_6' check:text='&amp;amp;Yes' /&gt;" Guid="f22871b3-ed3e-4d83-acf5-b6354516fc10" InformativeScreenshot="b92139d160ae904359eed8ba866ab9b2.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' /&gt;" SearchSteps="Selector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </uix:NClick>
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/pesquisa/consultarDR?frawmenu=1&amp;dswid=-1" CVScreenId="53f1c301-6e27-4d3d-9f7d-a0ac094c1792" CvTextArea="1518, 865, 146, 18" CvTextArgument="Extrato Resumo" CvType="Text" DesignTimeRectangle="1507, 863, 167, 20" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Extrato Resumo' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Extrato Resumo' tag='A' type='' class='ui-menuitem-link ui-corner-all imprimir' check:innerText='Extrato Resumo' /&gt;" Guid="1c6567f0-d534-4804-9ebd-fa72bb2e9dbf" InformativeScreenshot="63a2b1a8327ab77972bb5345ad3d8446.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NCheckState.Target>
+                    </uix:NCheckState>
+                  </Sequence>
+                  <Sequence x:Key="Não Aceite" DisplayName="Não Aceite" sap:VirtualizedContainerService.HintSize="416,112" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="382,50" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                      <ui:CommentOut.Body>
+                        <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,807" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Ações'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,189" sap2010:WorkflowViewState.IdRef="NClick_16" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=2752" CVScreenId="ccd6904d-f7a2-439e-8500-51d369f1f38f" CvTextArea="1477, 861, 53, 19" CvTextArgument="Acoes" CvType="Text" DesignTimeRectangle="1477, 861, 53, 19" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Ações' parentname='wizardForm:tabelaFicheirosCarregados:0:menuAccoes_button' tableRow='2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Ações' parentname='wizardForm:tabelaFicheirosCarregados:0:menuAccoes_button' type='' tag='SPAN' class='ui-button-text ui-c' check:text='Ações' /&gt;" Guid="699d3f25-6e9f-4cc5-9e1a-5de85ee343f0" InformativeScreenshot="c750e227c4d243fa303351ef8952a315.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                                <uix:TargetAnchorable.Anchors>
+                                  <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                                    <uix:Target CVScreenId="ccd6904d-f7a2-439e-8500-51d369f1f38f" CvTextArea="1477, 861, 53, 19" CvTextArgument="Acoes" CvType="Text" DesignTimeRectangle="1479, 858, 51, 24" ElementType="Button" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='button' tag='BUTTON' class='ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icon-left' aaname='Ações' check:innerText='Ações' /&gt;" Guid="fde31049-4151-40ba-8f88-11f2800d0d20" SearchSteps="FuzzySelector, CV" />
+                                  </scg:List>
+                                </uix:TargetAnchorable.Anchors>
+                              </uix:TargetAnchorable>
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Ver Erros'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,189" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3457" CVScreenId="3fad5c00-36ad-495a-8f16-9277d0361266" CvTextArea="1485, 909, 72, 15" CvTextArgument="Ver Erros" CvType="Text" DesignTimeRectangle="1475, 907, 137, 20" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Ver Erros' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Ver Erros' tag='A' type='' class='ui-menuitem-link ui-corner-all' check:innerText='Ver Erros' /&gt;" Guid="25c4214a-1e11-4774-9812-55212c6dde68" InformativeScreenshot="9224b230e29cebca71e0dbfb0d70e587.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DelayBefore="3" DisplayName="Click 'Expandir Ajudas'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,189" sap2010:WorkflowViewState.IdRef="NClick_12" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Timeout="1" Version="V3">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3457" CVScreenId="564519e1-42e0-4adf-9d6c-3e97d8e770df" CvTextArea="1296, 641, 123, 20" CvTextArgument="Expandir Ajudas" CvType="Text" DesignTimeRectangle="1296, 639, 123, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl id='wizardForm:btnExpandirAjudas' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl id='wizardForm:btnExpandirAjudas' tag='A' type='' class='ui-commandlink ui-widget' aaname='Expandir Ajudas' check:innerText='Expandir Ajudas' /&gt;" Guid="773fdc6d-4f84-48b0-b5f9-8cba54714e1e" InformativeScreenshot="b66df2625948531f27be354afcb66623.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NGetText DelayBefore="1" DisplayName="Get Text 'Descricao do Erro'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,180" sap2010:WorkflowViewState.IdRef="NGetText_6" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" TextString="[out_strStatusDRI]" Version="V3">
+                            <uix:NGetText.Target>
+                              <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=3457" CVScreenId="416c37b6-e3ab-4b52-814c-6a02e687ee7e" CvElementArea="360, 740, 1201, 158" CvType="InputBox" DesignTimeRectangle="365, 746, 1190, 144" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl tableRow='3' tag='TABLE' /&gt;&lt;webctrl tableRow='1' tag='DIV' aaname='*' /&gt;" FuzzySelectorArgument="&lt;webctrl tag='TABLE' /&gt;&lt;webctrl type='' tag='DIV' class='' /&gt;" Guid="ec177ecc-6677-4ff9-9c43-2889de071c6b" ImageBase64="" InformativeScreenshot="5c8efa0dc4761199f77af8e705c5516a.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector" Version="V4" Visibility="Interactive" />
+                            </uix:NGetText.Target>
+                          </uix:NGetText>
+                        </Sequence>
+                      </ui:CommentOut.Body>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:CommentOut>
+                  </Sequence>
+                  <ui:LogMessage x:Key="Por Processar" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[out_strStatusDRI]" />
+                  <ui:LogMessage x:Key="Em Validação" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[out_strStatusDRI]" />
+                </Switch>
+                <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="502,50" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                  <ui:CommentOut.Body>
+                    <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,240" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Sair'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="382,180" sap2010:WorkflowViewState.IdRef="NClick_17" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="ccee137a-a8bf-4252-a8a3-e8cb08a5fcdd" Version="V3">
+                        <uix:NClick.Target>
+                          <uix:TargetAnchorable BrowserURL="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1&amp;dswid=57" CVScreenId="ba4fa9a8-5f9f-4220-bd4a-66e7c9dffdb0" CvTextArea="1530, 315, 30, 16" CvTextArgument="Sair" CvType="Text" DesignTimeRectangle="1531, 313, 28, 22" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='                                     Sair                                 ' parentid='frawUserAreaDiv' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='                                     Sair                                 ' parentid='frawUserAreaDiv' tag='SPAN' type='' class='' check:innerText='Sair' /&gt;" Guid="9c421b2d-0d2b-4b07-b8e2-39f28a6ce9d2" InformativeScreenshot="95020a8a2703abfe79ba4c690df46d63.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Segurança Social Direta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                        </uix:NClick.Target>
+                      </uix:NClick>
+                    </Sequence>
+                  </ui:CommentOut.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CommentOut>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAADAAAAAsCAYAAAAjFjtnAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAWQSURBVGhD7dhpbFVFGMbxoYBFQCJFKSLIUiFQlJ2KRSOSSMAoUNQYCRgNRMCiiLKZ4AeCIhqXqAkhcUExIAXUKJoYE4mSKERQlpbVwAdRQHZkX+v/OZ3TO3eYtrcLwoe+yS+E3M7M894795y5x9RWbV2hOluYX67zMNNzjFmUV66DrW5NSY1VKCyuQzbux2g8VVw0oZmZ/2A6IUdiGiZjipWDqIFDN0cBG+EJTMVkTLH/9kDNNEEoXzpyMRs/4x+cQTEOnCvM71K8baJCjsIxFDu2426YpQN6KFwaxuEUih2F6IPqNUEgV10MwFIchgL79iG7aO1YNVAHk3AabhPb0M98lmc2Z3dSuLqYgXNwm9iAXqhaEwRx3YS3UFbwWNRA9D0o2Sr1MQcX4DaxBXeqiV3tOypcA7wHtwFZh8pvJ0K4euBHhAL7ogYQNyCN8RHcBmQTcszi4WZvmw4K1xQF8Jv4DV2RWhNa3KG9vgmhsCGhBqQ5lsNvYiN6q4l9t0RNtMIP8JtYg9tQfhNa2HE7ChEKWpZEA6rkJrKwCn4T69FTTRxoHYXLhraO38Rq6LWUGrgB3yMUsjzJDaiSm+gJ7X+/id/RHfE73A874TfxCzrBTu6UFnXMRChgRQ6hC+ystpKbuA+74DexFt0yPhgSb6ch2Au/iZXoamdOlBa1emEPQgFDLmInluN1tICd1ankJmbBb0CWoMGI5/vHn8TbNrTvGztrorQo6mAuQkFD9AXPR1vUR+kbkVTJ4TtjA/zwuzHYfPGw2dM2+gR0+dzqhI5paw2yM5eUs3BH/IlQWN9X6AB3fKmkSoTPQOhqdAQjTMFws6VzdHNrgdDVaD+Gwk5sy1l4LEJhfd8h2iqxMisRXje1N+CHP4Vn0xcMM/MH91J43dTmwQ9/DKMRba+ksiHSsBChwK6/0RuVCS9jcBJu+PPQ96Fe7ssDzYnMLIWbiLNww+v/06GzU5kNZGAdQqFd76Cy4e+B9rgbXuahIczhktPpYGibuOEv4k2k49LwKhtG+383QqFjJzEQ5YdXJcK3xxr44ZchwywZbo62jN75ziiCG14+QROEw6tsoD44ilDwmL7g7VB+A4nwTVAAP/wKtNbd93iLKHwGlsMP/y0yEYWXYNlAd+E4QsFjm9EcdmSgEuHTMBP+SXQdsmEuNGunUPWhLeKH1103C+WHVykQ+uJfhILHdqA17MhAJRp4HLrCuOF3IBfmZGZ7haqD8fB/C2xG6sdoBYKOADrLhILHtMXUaDQmWCXhr8U4vIbZeNW6t2nBQ+b9lU+aw327mYMtsxoT7hnMwWxHLlILr7KBMrEFoeCuFxGPsTM4lfgEEhbmmezPHzHm4yGmeNOEtDO6ZBflp51ZPTZtFkN2Yof1B/abTHN8+qDUwqtsmGvwNUKhXRsRbSOpqOK/QxPMwWIsKkMBdJBsADtDCqU/tvTuhkL73oUaLh3rl/uaNRU6+IXmc30IncnsTCmU/tjKgY7EoYldegqhd6oh3PEh9TAORxCay6V58xCNrVTZQfrovkRoct856CO/A0mfhqWnGLow6HR7AqE5fL9CP6aiOSpV8SA8gFQXlP1Q09PwGB7FJGhP/4XQmJALGI/Kh1fFA6EHV58itEhFFEJCr1VkBXQeq1oDqngw9Lt2K0ILXQ56utcfVQ+viiewhuEgQgvWpFN4GqVrV6vciaAHtqlcParqNGZAV6rqh48rngy6Ho+EfsSEAlSHHlO+gNLf0jVa8aSWTqo/IRSkKtZjKKIbllyWiie3boQuldsRCpWKXdBxog1K576s5S5k6QfNc9Bl7wAqOh7oO7QKLyF6auf638pfGI3QHaPwCuZjmbUAesg1BrpTX49L5rgiFQri0PFBSve276qqUMCQ2qqtq66M+Q+BMOcp9c6qqwAAAABJRU5ErkJggg==" InformativeScreenshot="7521f5455b5987e279336b502bc10882.jpg" Selector="&lt;html app='chrome.exe' title='Segurança Social Direta*' /&gt;" Url="https://app.seg-social.pt/ptss/gr/entrega/registarFicheiroDR?frawmenu=1" />
+          </uix:NApplicationCard.TargetApp>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </uix:NApplicationCard>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="574,22" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence sap:VirtualizedContainerService.HintSize="468,338" sap2010:WorkflowViewState.IdRef="Sequence_18">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="434,173" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[&quot;O acesso não foi autorizado&quot;]" />
+              <Assign sap:VirtualizedContainerService.HintSize="434,105" sap2010:WorkflowViewState.IdRef="Assign_4">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_strStatusDRI]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">O acesso não foi autorizado</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

@@ -1,0 +1,583 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Atualizar_Dados_no_Sharepoint" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strNIF" Type="InArgument(x:String)" />
+    <x:Property Name="io_strIDUnico" Type="InOutArgument(x:String)" />
+    <x:Property Name="out_strCaminhoArquivo" Type="OutArgument(x:String)" />
+  </x:Members>
+  <this:Atualizar_Dados_no_Sharepoint.in_strNIF>
+    <InArgument x:TypeArguments="x:String" />
+  </this:Atualizar_Dados_no_Sharepoint.in_strNIF>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1161,6093</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Sharepoint.Models</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Sharepoint.Models.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Sharepoint.Contracts.Enums</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Filters</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Models</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Sharepoint</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Enums</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow2</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable3</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable4</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow1</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow2</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow5</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow6</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow7</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataRow8</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Download Ficheiros no Sharepoint" sap:VirtualizedContainerService.HintSize="1171,4047" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strUsername" />
+      <Variable x:TypeArguments="ss:SecureString" Name="ssPassword" />
+      <Variable x:TypeArguments="x:String" Name="strCaminhoFicheiro" />
+      <Variable x:TypeArguments="x:String" Name="strNomeFicheiro" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: AreaTecnico" sap:VirtualizedContainerService.HintSize="570,4024" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="Simulate" OpenMode="IfNotOpen" ScopeGuid="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="536,3784" sap2010:WorkflowViewState.IdRef="Sequence_13">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NCheckState DisplayName="Check App State 'Selecione uma conta'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="502,57" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Timeout="1" Version="V3">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="528,2264" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click 'Utilizar outra conta'" sap:VirtualizedContainerService.HintSize="494,225" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Timeout="1" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/reports/purchases/get_purchases_pending_e_fatura_with_attachments" CVScreenId="1a88b1ff-c341-4eb2-b19e-5b3a502a0b14" CvTextArea="851, 631, 127, 14" CvTextArgument="Utilizar outra conta" CvType="Text" DesignTimeRectangle="852, 630, 280, 16" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl id='otherTileText' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl id='otherTileText' tag='DIV' type='' class='' aaname='Utilizar outra conta' check:innerText='Utilizar outra conta' /&gt;" Guid="b57c5de3-029f-40b1-b8f2-a9592d272751" InformativeScreenshot="1fde839c6420592f028eee9ed7336a09.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                    <uix:NClick.VerifyOptions>
+                      <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                        <uix:VerifyExecutionOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionOptions.Retry>
+                        <uix:VerifyExecutionOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionOptions.Timeout>
+                      </uix:VerifyExecutionOptions>
+                    </uix:NClick.VerifyOptions>
+                  </uix:NClick>
+                  <ui:RetryScope DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="494,433" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:05">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="416,226" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="cred_RPA" CacheStrategy="None" DisplayName="Get Credential" FolderPath="DNSBP" sap:VirtualizedContainerService.HintSize="382,166" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[ssPassword]" Username="[strUsername]" />
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean" />
+                    </ui:RetryScope.Condition>
+                  </ui:RetryScope>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" ContinueOnError="True" DisplayName="Type Into 'Iniciar sessão'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="494,286" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="Simulate" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Text="[strUsername]" Timeout="1" Version="V3">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/reports/purchases/get_purchases_pending_e_fatura_with_attachments" CVScreenId="d073f483-8f87-4f4d-aafb-a5b7b629fda2" CvElementArea="791, 494, 352, 39" CvType="InputBox" DesignTimeRectangle="794, 496, 348, 36" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='i0116' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='i0116' tag='INPUT' type='email' class='form-control ltr_override input ext-input text-box ext-text-box' placeholder='E-mail, telefone ou Skype' aaname='' /&gt;" Guid="a8804aa2-97fc-47d7-80dc-d9e17937782b" InformativeScreenshot="d24e83d071afe0803d9a35f0444fdcbf.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target CVScreenId="d073f483-8f87-4f4d-aafb-a5b7b629fda2" CvTextArea="792, 460, 144, 21" CvTextArgument="Iniciar sessao" CvType="Text" DesignTimeRectangle="792, 456, 352, 28" ElementType="Text" FullSelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' type='' class='' aaname='Iniciar sessão' check:innerText='Iniciar sessão' /&gt;" Guid="ca04f8ac-922d-442c-8533-1651a2f4e620" SearchSteps="FuzzySelector, CV" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                        <uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" ContinueOnError="True" DisplayName="Click 'Seguinte'" sap:VirtualizedContainerService.HintSize="494,225" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Timeout="1" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/reports/purchases/get_purchases_pending_e_fatura_with_attachments" CVScreenId="d073f483-8f87-4f4d-aafb-a5b7b629fda2" CvElementArea="1034, 628, 111, 36" CvTextArea="1060, 639, 61, 17" CvTextArgument="Seguinte" CvType="Button" DesignTimeRectangle="1036, 630, 108, 32" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl id='idSIButton9' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='idSIButton9' tag='INPUT' type='submit' class='win-button button_primary button ext-button primary ext-primary' aaname='Seguinte' check:text='Seguinte' /&gt;" Guid="50e2744d-f566-4683-8905-570f0e24cb60" InformativeScreenshot="3f56bada2130a805f52d1b6afba72645.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                    <uix:NClick.VerifyOptions>
+                      <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                        <uix:VerifyExecutionOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionOptions.Retry>
+                        <uix:VerifyExecutionOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionOptions.Timeout>
+                      </uix:VerifyExecutionOptions>
+                    </uix:NClick.VerifyOptions>
+                  </uix:NClick>
+                  <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="None" DisplayName="Type Into 'Introduzir palavra-passe'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="494,286" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="Simulate" IsPassword="True" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" SecureText="[ssPassword]" Version="V3">
+                    <uix:NTypeInto.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/reports/purchases/get_purchases_pending_e_fatura_with_attachments" CVScreenId="f648fedb-de04-42ba-9e4f-d7f322681a76" CvElementArea="789, 566, 355, 37" CvType="InputBox" DesignTimeRectangle="794, 566, 348, 36" DesignTimeScaleFactor="1" ElementType="InputBoxPassword" FullSelectorArgument="&lt;webctrl id='i0118' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='i0118' tag='INPUT' type='password' class='form-control input ext-input text-box ext-text-box' placeholder='Palavra-passe' aaname='' /&gt;" Guid="a1c0caa8-1463-4447-9ef7-6ae5d2444bff" InformativeScreenshot="c8af5f722b3a40bbbb8323569cc30adb.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target CVScreenId="f648fedb-de04-42ba-9e4f-d7f322681a76" CvTextArea="791, 530, 264, 27" CvTextArgument="Introduzir palavra-passe" CvType="Text" DesignTimeRectangle="792, 526, 352, 28" ElementType="Text" FullSelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' type='' class='' aaname='Introduzir palavra-passe' check:innerText='Introduzir palavra-passe' /&gt;" Guid="acc2f2aa-f12d-40d5-be2b-60f0265b9173" SearchSteps="FuzzySelector, CV" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NTypeInto.Target>
+                    <uix:NTypeInto.VerifyOptions>
+                      <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                        <uix:VerifyExecutionTypeIntoOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionTypeIntoOptions.Retry>
+                        <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                      </uix:VerifyExecutionTypeIntoOptions>
+                    </uix:NTypeInto.VerifyOptions>
+                  </uix:NTypeInto>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Iniciar sessão'" sap:VirtualizedContainerService.HintSize="494,225" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/reports/purchases/get_purchases_pending_e_fatura_with_attachments" CVScreenId="22ab30b1-3488-41e5-8752-ecf739d5e100" CvElementArea="1031, 662, 114, 35" CvTextArea="1044, 673, 89, 14" CvTextArgument="Iniciar sessao" CvType="Button" DesignTimeRectangle="1033, 664, 111, 32" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl id='idSIButton9' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='idSIButton9' tag='INPUT' type='submit' class='win-button button_primary button ext-button primary ext-primary' aaname='Iniciar sessão' check:text='Iniciar sessão' /&gt;" Guid="39fcf644-daaa-4f62-bd24-77bafef36c0a" InformativeScreenshot="153e9b330e4f779c608cb9b67390c313.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                    </uix:NClick.Target>
+                    <uix:NClick.VerifyOptions>
+                      <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                        <uix:VerifyExecutionOptions.Retry>
+                          <InArgument x:TypeArguments="x:Boolean" />
+                        </uix:VerifyExecutionOptions.Retry>
+                        <uix:VerifyExecutionOptions.Timeout>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </uix:VerifyExecutionOptions.Timeout>
+                      </uix:VerifyExecutionOptions>
+                    </uix:NClick.VerifyOptions>
+                  </uix:NClick>
+                  <uix:NCheckState DisplayName="Check App State 'Manter a sessão iniciada?'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,522" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Timeout="1" Version="V3">
+                    <uix:NCheckState.IfExists>
+                      <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,280" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Sim'" sap:VirtualizedContainerService.HintSize="416,218" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="https://cloud.uipath.com/dnsbppt/DNSBP/orchestrator_/assets?tid=94847&amp;fid=1273534&amp;index=0&amp;size=20&amp;state=M4ewTgLgPgZglgUwDYBMoQJ4AcFRXMBAYwjhADs8FgiA9egEgAYoGBGKAJigGYoAWALqCgA%3D" CVScreenId="fdb235e9-8c4d-43a6-9cf9-181bbc0f6d5d" CvElementArea="1033, 670, 114, 38" CvTextArea="1076, 682, 27, 15" CvTextArgument="Sim" CvType="Button" DesignTimeRectangle="1036, 673, 108, 32" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl id='idSIButton9' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='idSIButton9' tag='INPUT' type='submit' class='win-button button_primary button ext-button primary ext-primary' aaname='Sim' check:text='Sim' /&gt;" Guid="dceaaf65-778a-4f67-bb43-66572f8b84b7" InformativeScreenshot="7c24c1816416323b1da08dce07d67004.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                          </uix:NClick.Target>
+                          <uix:NClick.VerifyOptions>
+                            <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                              <uix:VerifyExecutionOptions.Retry>
+                                <InArgument x:TypeArguments="x:Boolean" />
+                              </uix:VerifyExecutionOptions.Retry>
+                              <uix:VerifyExecutionOptions.Timeout>
+                                <InArgument x:TypeArguments="x:Double" />
+                              </uix:VerifyExecutionOptions.Timeout>
+                            </uix:VerifyExecutionOptions>
+                          </uix:NClick.VerifyOptions>
+                        </uix:NClick>
+                      </Sequence>
+                    </uix:NCheckState.IfExists>
+                    <uix:NCheckState.IfNotExists>
+                      <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </uix:NCheckState.IfNotExists>
+                    <uix:NCheckState.Target>
+                      <uix:TargetAnchorable BrowserURL="https://cloud.uipath.com/dnsbppt/DNSBP/orchestrator_/assets?tid=94847&amp;fid=1273534&amp;index=0&amp;size=20&amp;state=M4ewTgLgPgZglgUwDYBMoQJ4AcFRXMBAYwjhADs8FgiA9egEgAYoGBGKAJigGYoAWALqCgA%3D" CVScreenId="fdb235e9-8c4d-43a6-9cf9-181bbc0f6d5d" CvTextArea="792, 525, 277, 21" CvTextArgument="Manter a sessao iniciada?" CvType="Text" DesignTimeRectangle="792, 521, 352, 28" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' type='' class='row text-title' aaname='Manter a sessão iniciada?' check:innerText='Manter a sessão iniciada?' /&gt;" Guid="1bb73027-de2b-4135-a42d-70c80ae4e4f4" InformativeScreenshot="ffa55d41770c8b7b56bb394a9c8d67c4.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                    </uix:NCheckState.Target>
+                  </uix:NCheckState>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,105" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="https://app2.toconline.pt/reports/purchases/get_purchases_pending_e_fatura_with_attachments" CVScreenId="1a88b1ff-c341-4eb2-b19e-5b3a502a0b14" CvTextArea="791, 494, 226, 21" CvTextArgument="Selecione uma conta" CvType="Text" DesignTimeRectangle="792, 490, 352, 28" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' type='' class='' aaname='Selecione uma conta' check:innerText='Selecione uma conta' /&gt;" Guid="9716756c-24f7-41e0-9d7a-b36613f98108" InformativeScreenshot="92f34ea1c04fc48a54799b349588d2d3.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Iniciar sessão na sua conta' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+              </uix:NCheckState.Target>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </uix:NCheckState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Id_unico'" sap:VirtualizedContainerService.HintSize="502,225" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/area.tecnico/Lists/Mapa%20de%20Pendentes%20%20Compras/AllItems.aspx?viewid=4b1d3b5f%2Dbf05%2D4180%2D8ecd%2Dd844707933b6" CVScreenId="82b42c92-b92c-40b1-8cb1-3d60d25b0c89" CvTextArea="288, 458, 47, 14" CvTextArgument="Id_unico" CvType="Text" DesignTimeRectangle="289, 456, 46, 16" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Id_unico' parentid='html-list_2' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Id_unico' parentid='html-list_2' tag='SPAN' type='' class='headerText_82022aff' check:innerText='Id_unico' /&gt;" Guid="f2536eb7-ab0d-417e-affd-20c53ca1018b" InformativeScreenshot="d8345ce476aba94fc5143fb80f5a4097.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="82b42c92-b92c-40b1-8cb1-3d60d25b0c89" CvTextArea="288, 458, 47, 14" CvTextArgument="Id_unico" CvType="Text" DesignTimeRectangle="260, 448, 126, 32" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-role='button' idx='2' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='button' type='' tag='DIV' class='headerCellInner_d6d5b1e1 isClickTarget_d6d5b1e1' aaname='' check:innerText='Id_unico' /&gt;" Guid="fee5ce5e-8df6-47ba-8552-8a32706a670b" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Filtrar por'" sap:VirtualizedContainerService.HintSize="502,225" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/area.tecnico/Lists/Mapa%20de%20Pendentes%20%20Compras/AllItems.aspx?viewid=4b1d3b5f%2Dbf05%2D4180%2D8ecd%2Dd844707933b6" CVScreenId="66f892bb-b3b7-42d3-914a-4809c9a5b7bb" CvTextArea="161, 568, 63, 16" CvTextArgument="Filtrar por" CvType="Text" DesignTimeRectangle="134, 557, 172, 36" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;ul&amp;gt;li&amp;gt;button&amp;gt;div' idx='3' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl type='' class='ms-ContextualMenu-linkContent linkContent-194' tag='DIV' aaname='' check:innerText='Filtrar por' /&gt;" Guid="d16c33cd-d51e-43d5-b8a1-7e87ea914c02" InformativeScreenshot="1af74e9a08a7b4134cbb37d2c1b72cc0.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Filtrar por &quot;Id_unico&quot;'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="502,286" sap2010:WorkflowViewState.IdRef="NTypeInto_5" InteractionMode="HardwareEvents" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Text="[io_strIDUnico]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/area.tecnico/Lists/Mapa%20de%20Pendentes%20%20Compras/AllItems.aspx?viewid=4b1d3b5f%2Dbf05%2D4180%2D8ecd%2Dd844707933b6" CVScreenId="29bba9ae-dd11-46f8-b2c2-73022268098d" CvElementArea="1610, 198, 296, 38" CvType="InputBox" DesignTimeRectangle="1613, 200, 290, 34" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='combobox-id__44' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='combobox-id__44' tag='INPUT' type='' class='ms-BasePicker-input pickerInput_94f06b16' placeholder='Escreva texto para localizar um filtro' aaname='' /&gt;" Guid="f9f91498-1443-4f3a-b65e-0167f120a94b" InformativeScreenshot="70bd5a0ed8855650763cfabc5e801c56.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="29bba9ae-dd11-46f8-b2c2-73022268098d" CvTextArea="1611, 152, 188, 22" CvTextArgument="Filtrar por &quot;Id_unico&quot;" CvType="Text" DesignTimeRectangle="1612, 147, 246, 27" ElementType="Text" FullSelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' type='' class='ms-Panel-headerText headerText-223' aaname='Filtrar por &amp;quot;Id_unico&amp;quot;' check:innerText='Filtrar por &amp;quot;Id_unico&amp;quot;' /&gt;" Guid="3fc79544-dfec-479d-933b-be47c48a34da" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionTypeIntoOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionTypeIntoOptions.Retry>
+                  <uix:VerifyExecutionTypeIntoOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionTypeIntoOptions.Timeout>
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts 'Filtrar por &quot;Id_unico&quot;'" sap:VirtualizedContainerService.HintSize="502,267" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Shortcuts="[d(hk)][k(Enter)][u(hk)]" Version="V3">
+              <uix:NKeyboardShortcuts.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/area.tecnico/Lists/Mapa%20de%20Pendentes%20%20Compras/AllItems.aspx?viewid=4b1d3b5f%2Dbf05%2D4180%2D8ecd%2Dd844707933b6" CVScreenId="dca4ac5e-e219-490d-b189-9db7fa41d4a1" CvElementArea="1610, 198, 296, 38" CvType="InputBox" DesignTimeRectangle="1613, 200, 290, 34" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='combobox-id__155' tag='INPUT' /&gt;" FuzzySelectorArgument="&lt;webctrl id='combobox-id__155' tag='INPUT' type='' class='ms-BasePicker-input pickerInput_94f06b16' placeholder='Escreva texto para localizar um filtro' aaname='' /&gt;" Guid="b39ddb49-f157-4b40-a494-1e5f61a081d7" InformativeScreenshot="70bd5a0ed8855650763cfabc5e801c56.png" IsResponsive="True" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="dca4ac5e-e219-490d-b189-9db7fa41d4a1" CvTextArea="1611, 152, 189, 22" CvTextArgument="Filtrar por &quot;Id_unico&quot;" CvType="Text" DesignTimeRectangle="1612, 147, 246, 27" ElementType="Text" FullSelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='heading' tag='DIV' type='' class='ms-Panel-headerText headerText-223' aaname='Filtrar por &amp;quot;Id_unico&amp;quot;' check:innerText='Filtrar por &amp;quot;Id_unico&amp;quot;' /&gt;" Guid="6ff17986-b048-4d9c-afa0-bef73e2ae253" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NKeyboardShortcuts.Target>
+              <uix:NKeyboardShortcuts.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NKeyboardShortcuts.VerifyOptions>
+            </uix:NKeyboardShortcuts>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Aplicar'" sap:VirtualizedContainerService.HintSize="502,225" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/area.tecnico/Lists/Mapa%20de%20Pendentes%20%20Compras/AllItems.aspx?viewid=4b1d3b5f%2Dbf05%2D4180%2D8ecd%2Dd844707933b6" CVScreenId="9e133a0c-de78-4a06-987f-ffc76905010d" CvElementArea="1610, 306, 89, 36" CvTextArea="1631, 317, 47, 16" CvTextArgument="Aplicar" CvType="Button" DesignTimeRectangle="1633, 317, 44, 14" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl id='id__174' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl id='id__174' tag='SPAN' type='' class='ms-Button-label label-236' aaname='Aplicar' check:innerText='Aplicar' /&gt;" Guid="c29aa87e-930b-47ea-b79f-f94956f9f21a" InformativeScreenshot="909609fa8e8bbb8af5c6f5645f1796cb.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Double" DisplayName="Click 'NIF'" sap:VirtualizedContainerService.HintSize="502,225" sap2010:WorkflowViewState.IdRef="NClick_8" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/CRMApp/Lists/DMRDRI/AllItems.aspx?FilterField1=Id%5Funico&amp;FilterValue1=506120180102024&amp;FilterType1=Calculated&amp;viewid=1faac0b6%2Dcf0a%2D4996%2Da7f2%2D000144bfde19" CVScreenId="02ac3a22-0cec-402e-9a14-45a225a11d02" CvTextArea="362, 544, 60, 12" CvTextArgument="506120180" CvType="Text" DesignTimeRectangle="355, 530, 130, 267" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="[string.Format(&quot;&lt;webctrl aaname='{0}' aria-role='gridcell' tag='DIV' /&gt;&quot;, in_strNIF)]" FuzzySelectorArgument="[string.Format(&quot;&lt;webctrl aaname='{0}' aria-role='gridcell' tag='DIV' type='' class='odsp-spartan-cell field-NIF-htmlGrid_*' /&gt;&quot;, in_strNIF)]" Guid="bd123845-1bd4-41c5-9ccd-a6e77f9cf037" InformativeScreenshot="9944584cdb2873d01d69328a4b5b784e.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='CRMSystem - DMR_DRI' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target CVScreenId="02ac3a22-0cec-402e-9a14-45a225a11d02" CvTextArea="385, 500, 20, 12" CvTextArgument="NIF" CvType="Text" DesignTimeRectangle="386, 498, 19, 16" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='NIF' parentid='html-list_*' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='NIF' parentid='html-list_2' tag='SPAN' type='' class='headerText_eb529602' check:innerText='NIF' /&gt;" Guid="56fd734c-8baf-4841-ad29-288984568683" SearchSteps="Selector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Keyboard Shortcuts 'Propriedades do'" sap:VirtualizedContainerService.HintSize="502,267" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_2" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Shortcuts="[d(hk)][k(end)][u(hk)]" Version="V3">
+              <uix:NKeyboardShortcuts.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/CRMApp/Lists/DMRDRI/AllItems.aspx?FilterField1=Id%5Funico&amp;FilterValue1=506120180102024&amp;FilterType1=Calculated&amp;viewid=1faac0b6%2Dcf0a%2D4996%2Da7f2%2D000144bfde19" DesignTimeRectangle="460, 253, 696, 764" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='CRMSystem - DMR_DRI' role='document' /&gt;&lt;ctrl idx='6' role='grouping' /&gt;" FuzzySelectorArgument="&lt;ctrl name='CRMSystem - DMR_DRI' role='document' /&gt;&lt;ctrl automationid='' role='grouping' check:fulltext='Ficheiro&amp;#xD;&amp;#xA;Título&amp;#xD;&amp;#xA;Ficheiro&amp;#xD;&amp;#xA;NIF&amp;#xD;&amp;#xA;506120180&amp;#xD;&amp;#xA;Cliente&amp;#xD;&amp;#xA;FOCAGEM - MEDIAÇÃO IMOBILIÁRIA LDA.&amp;#xD;&amp;#xA;Mês&amp;#xD;&amp;#xA;10&amp;#xD;&amp;#xA;Ano&amp;#xD;&amp;#xA;2 024&amp;#xD;&amp;#xA;TOC DMR&amp;#xD;&amp;#xA;513,00&amp;#xD;&amp;#xA;TOC DRI&amp;#xD;&amp;#xA;3589,81&amp;#xD;&amp;#xA;Submissão&amp;#xD;&amp;#xA;Submetido&amp;#xD;&amp;#xA;Data Submissão&amp;#xD;&amp;#xA;07/11/2024&amp;#xD;&amp;#xA;Email Enviado&amp;#xD;&amp;#xA;Enviado&amp;#xD;&amp;#xA;Data Envio&amp;#xD;&amp;#xA;15/11/2024 19:05:50&amp;#xD;&amp;#xA;Status DMR&amp;#xD;&amp;#xA;Certa Local&amp;#xD;&amp;#xA;Status DRI&amp;#xD;&amp;#xA;No ano/mês de referência da declaração de remunerações, o trabalhador apresenta uma data de nascimento diferente da que se encontra registada no sistema da Segurança Social. Para verificar a data de nascimento do trabalhador que consta no sistema da Segurança Social, aceda a &amp;quot;Emprego/Admissão e cessação de trabalhadores/Consultar trabalhadores&amp;quot;. Verifique se a data de nascimento está incorreta na declaração ou no sistema da Segurança Social, proceda à respetiva correção e substitua a declaração. Para mais informação consulte a página de ajuda da Segurança Social Direta.&amp;#xD;&amp;#xA;Ver mais&amp;#xD;&amp;#xA;Id_unico&amp;#xD;&amp;#xA;506120180102024&amp;#xD;&amp;#xA;OBS&amp;#xD;&amp;#xA;Down&amp;#xD;&amp;#xA;Anexos&amp;#xD;&amp;#xA;DMR5061201802410.txt&amp;#xD;&amp;#xA;DRI5061201802410.txt&amp;#xD;&amp;#xA;GPDMR506120180202410.pdf&amp;#xD;&amp;#xA;GPDRI506120180202410.pdf' /&gt;" Guid="d39f9e45-5ba3-4f04-bd7a-8e20e916d425" InformativeScreenshot="92fae9573f985226ac2384f0e7b218cf.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='CRMSystem - DMR_DRI - Google Chrome' /&gt;" SearchSteps="Selector" SelectionStrategy="AA" Version="V4" Visibility="Interactive" />
+              </uix:NKeyboardShortcuts.Target>
+              <uix:NKeyboardShortcuts.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NKeyboardShortcuts.VerifyOptions>
+            </uix:NKeyboardShortcuts>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Anexo'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NClick_14" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Right" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/CRMApp/Lists/DMRDRI/AllItems.aspx?FilterField1=Id%5Funico&amp;FilterValue1=506120180102024&amp;FilterType1=Calculated&amp;viewid=1faac0b6%2Dcf0a%2D4996%2Da7f2%2D000144bfde19" CVScreenId="77e2f956-19d3-4bdc-9386-ebd2f215fa76" CvTextArea="486, 927, 150, 13" CvTextArgument="DMR5061201802410.txt" CvType="Text" DesignTimeRectangle="487, 924, 557, 19" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl parentid='ModalFocusTrapZone111' tag='A' /&gt;" FuzzySelectorArgument="[string.Format(&quot;&lt;webctrl parentid='ModalFocusTrapZone111' tag='A' type='' class='fui-Link ms-Link ms-LinkShim urlField_e25f1a47 ___1l9ru6w f2hkw1w f3rmtva f1ewtqcl fyind8e f1k6fduh f1w7gpdv fk6fouc fjoy568 ff5ikls f1s184ao f1mk8lai fnbmjn9 f1o700av f1iuv45f f1cmlufx f9n3di6 f1ids18y f1tx3yz7 f1deo86v f1eh06m1 f1iescvh fhgqx19 f1olyrje f1p93eir f1nev41a fe3zjsd f1w1l41g f8dfeua' aaname='{0}' /&gt;&quot;, strNomeFicheiro)]" Guid="df7340fa-5dc7-4fe6-9cf8-b3cbc228afe0" InformativeScreenshot="f0ca519649cda41a4e297536d2d6d1be.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='CRMSystem - DMR_DRI' /&gt;" SearchSteps="FuzzySelector" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Guardar link como…'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NClick_15" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/CRMApp/Lists/DMRDRI/AllItems.aspx?viewid=1faac0b6%2Dcf0a%2D4996%2Da7f2%2D000144bfde19" CVScreenId="2d8942f5-7d85-474a-8e5e-b4094f907973" CvTextArea="43, 133, 108, 12" CvTextArgument="Guardar link como..." CvType="Text" DesignTimeRectangle="24, 125, 326, 28" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;ctrl name='Guardar link como…' role='menu item' /&gt;" FuzzySelectorArgument="&lt;ctrl name='Guardar link como…' role='menu item' automationid='' check:text='Guardar link como…' /&gt;" Guid="2af19cdf-1da7-4fce-a794-1e370e390408" InformativeScreenshot="3eaec23dcad7056b7c083698b53beb31.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' idx='*' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Guardar como" sap:VirtualizedContainerService.HintSize="502,1160" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" OpenMode="Never" ScopeGuid="65d81c9f-0670-41b3-bfb0-dc7bbbe457be" Version="V2">
+              <uix:NApplicationCard.Body>
+                <ActivityAction x:TypeArguments="x:Object">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="468,797" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NGetText DisplayName="Get Text 'Nome de ficheiro'" sap:VirtualizedContainerService.HintSize="434,189" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="65d81c9f-0670-41b3-bfb0-dc7bbbe457be" TextString="[strNomeFicheiro]" Version="V3">
+                      <uix:NGetText.Target>
+                        <uix:TargetAnchorable CVScreenId="66b9eb2b-7ece-45ed-a779-91a9cce3710a" CvElementArea="131, 605, 1059, 26" CvType="InputBox" DesignTimeRectangle="136, 609, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="3d58c758-0bb7-4299-bc28-3c47198ff8b7" InformativeScreenshot="75eeaadb3afb18c3a14127b8f8c02cf1.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target CVScreenId="66b9eb2b-7ece-45ed-a779-91a9cce3710a" CvTextArea="32, 611, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 606, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="2806fda0-bbd5-4dc5-99ce-648618f70666" SearchSteps="Selector, FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NGetText.Target>
+                    </uix:NGetText>
+                    <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[strCaminhoFicheiro]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">["C:\Users\" + Environment.UserName + "\Downloads\"+strNomeFicheiro+".txt"]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Nome de ficheiro'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="434,250" sap2010:WorkflowViewState.IdRef="NTypeInto_7" InteractionMode="HardwareEvents" ScopeIdentifier="65d81c9f-0670-41b3-bfb0-dc7bbbe457be" Text="[strCaminhoFicheiro]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable CVScreenId="9d60bf1f-7910-4297-b9c1-371c9202dcd3" CvElementArea="131, 605, 1059, 26" CvType="InputBox" DesignTimeRectangle="136, 609, 1031, 17" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Nome de ficheiro:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" Guid="16d8a79f-4c2b-436b-bcd8-407d952738db" InformativeScreenshot="584ba661055b022d4261ae16056e80c0.png" IsResponsive="True" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                          <uix:TargetAnchorable.Anchors>
+                            <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                              <uix:Target CVScreenId="9d60bf1f-7910-4297-b9c1-371c9202dcd3" CvTextArea="32, 611, 96, 12" CvTextArgument="Nome de ficheiro:" CvType="Text" DesignTimeRectangle="18, 606, 115, 23" ElementType="Text" FullSelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' /&gt;" FuzzySelectorArgument="&lt;wnd aaname='Painel do Explorador' cls='DirectUIHWND' /&gt;&lt;ctrl name='Painel do Explorador' role='pane' /&gt;&lt;ctrl name='Painel do Esquema de Pastas' role='pane' /&gt;&lt;ctrl name='Painel de Detalhes' role='pane' /&gt;&lt;ctrl name='Nome de ficheiro:' role='text' automationid='' check:text='Nome de ficheiro:' /&gt;" Guid="7385e273-04de-4a81-8ca0-9bce00c4dd02" SearchSteps="Selector, FuzzySelector, CV" />
+                            </scg:List>
+                          </uix:TargetAnchorable.Anchors>
+                        </uix:TargetAnchorable>
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'unchecked'" sap:VirtualizedContainerService.HintSize="434,182" sap2010:WorkflowViewState.IdRef="NClick_16" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="65d81c9f-0670-41b3-bfb0-dc7bbbe457be" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable CVScreenId="5de0753b-5348-4463-9ccc-62bc665c75cf" CvElementArea="987, 674, 88, 25" CvTextArea="1009, 680, 44, 14" CvTextArgument="Guardar" CvType="Button" DesignTimeRectangle="987, 674, 88, 26" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1' title='Guarda&amp;amp;r' check:text='unchecked' /&gt;" Guid="58dc66b4-5bf5-4273-a277-548c3933a443" InformativeScreenshot="85c03a7df1da01d6a4067d061dda99f3.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </ActivityAction>
+              </uix:NApplicationCard.Body>
+              <uix:NApplicationCard.TargetApp>
+                <uix:TargetApp Area="0, 0, 1200, 720" FilePath="C:\Program Files\Google\Chrome\Application\chrome.exe" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKsSURBVDhPZdPLTxNRFAbw2WEkUYLRIEGsQEkptp0+NITntKAFgUDUlYmYGI0r/wAVdOuKKTZQQZ4+Y8LShRGxIBRoTBhdsbMG6AN5tIBGw0zv553bgRQ5yS/fnd57TiYzU+7/WhUcQsxp96y47KEVlwM/XQ4SczqkmGAfigq8Tjt2sEICnxUTHCJtBiPYSVSwIV2khqq2iepZrS1V6g8RwSZFa2ysia7pYSs9bCUsq3gSTrNcaZH2DYlU8yLdQLrlSmo3K8xkqcKMpUoLWFKLFWaRNfNvWnUjt6rYJp1M6AaiV+vxd/4LlpcS2PpDQOJ+JKVmKEEbSVLKnBXJoJXIs7zA8a9ah9y+Jiw4LVgsNyF8xc0a7wz9wrlHCeaabxvhtQSU+XrIsyYos2bKROSZsx7O8rxF4l+04PHdKvwoK8XvyXE0dW7C9jBBxffcHtwGSQShzBg1JYQKcabhZphGmkhZ7yXM1VoQjidh6dhg+I44pWbqenk1DjlQDCWgJ3JAD3laD+7sYCNKNTfbBbK4GIepfQOmB+sUTXXNrjfY81CmCzRnGM7Y3xAyDjSQkv4G0DWCkW+48WwTxvvre0qpy94EyNp7KFP5mlOQp/IkrqTXLRr63DD01TOu121YiG2i1RuH4d4a00YHLsS2IAfPQ57MpU5C+azKHeIMvjqh2HcBxU8vYjedL69j7HuA3bI6bC78FV3vGmnjCSiUPHGcgT8n9WkX9dSJhT21hCYp6q6DqrC7lqjUdXUffUMfcqBMHKON2ZD92UhOZKc+JLV0opBV4HVKBV4XCik1mSdOlgOjeij+o0T2H4H8iZHgz9r/f1CH6LoEj84jgOYuUukrpw2ZmsOQxzM9B5rTiw7SUcOnxRopv7OavB3Nw854RmjnY4ZHHjskaMe04rh/A+kk+qOwHW8AAAAASUVORK5CYII=" InformativeScreenshot="a939384ff44c411b489149ec8dcc6e81.png" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Guardar como' /&gt;" Title="Guardar como" />
+              </uix:NApplicationCard.TargetApp>
+            </uix:NApplicationCard>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="502,189" sap2010:WorkflowViewState.IdRef="NClick_17" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/CRMApp/Lists/DMRDRI/AllItems.aspx?viewid=1faac0b6%2Dcf0a%2D4996%2Da7f2%2D000144bfde19" CVScreenId="dadbc607-1c12-4470-9d1f-bf9ccfa99bd9" CvElementArea="1431, 220, 21, 20" CvType="CloseButton" DesignTimeRectangle="1422, 209, 40, 44" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-label='Fechar' aria-role='menuitem' tag='BUTTON' type='button' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-label='Fechar' aria-role='menuitem' tag='BUTTON' type='button' class='fui-Button r1alrhcs ms-Button root-199 ms-Button--commandBar ms-ButtonShim--commandBar ms-CommandBarItem-link sp-itemDialog-closeBtn ___30486h0 f10pi13n f14t3ns0 f1k6fduh f17mccla f1xqy1su f1ewtqcl f1g0x7ka f8wuabp f1qch9an fycuoez f2cu5sd figsok6 f1vdwobg f15fhrkf f1gl3qri fwzdp62 f492aqz f1eeugec f141lptb fx7fgq1 f1xbyz6e f1bq85fa fudw3ie f15sz26m f1ct40e8 f12btegu fhcypdg f1bzmdyv fnn62qi f1xvby9z fimu2fn f4l4af4 fdc9mbu ffomqby f12clzc2 f1l02sjl fre7gi1 f1358rze fqdk4by f1rvrf73 f44x2ve' aaname='Fechar' check:innerText='' /&gt;" Guid="34268dfa-976f-4424-9b64-bbd967549488" InformativeScreenshot="df7c4ae6559e6429f2ced7466926205d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='CRMSystem - DMR_DRI' /&gt;" SearchSteps="Selector, FuzzySelector, CV" Version="V4" Visibility="Interactive" />
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayBefore="1" DisplayName="Click 'Limpar filtros'" sap:VirtualizedContainerService.HintSize="502,218" sap2010:WorkflowViewState.IdRef="NClick_13" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="99c7678b-fadd-4f5f-a625-be3c67fbe73b" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://dnsbppt.sharepoint.com/sites/area.tecnico/Lists/Mapa%20de%20Pendentes%20%20Compras/AllItems.aspx?viewid=4b1d3b5f%2Dbf05%2D4180%2D8ecd%2Dd844707933b6&amp;isAscending=true&amp;sortField=Attachments&amp;FilterField1=Id%5Funico&amp;FilterValue1=Teste1&amp;FilterType1=Calculated" CVScreenId="5d8538b1-5a98-448a-854d-ca0c2f5fc24f" CvElementArea="1769, 449, 129, 27" CvTextArea="1780, 456, 81, 15" CvTextArgument="Limpar filtros" CvType="Button" DesignTimeRectangle="1780, 453, 81, 21" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Limpar filtros' parentid='listTabPanel' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Limpar filtros' parentid='listTabPanel' tag='SPAN' type='' class='pillText_0602d2d0' check:innerText='Limpar filtros' /&gt;" Guid="1f8ca746-5a2b-484a-bea3-c5923cee88ed" InformativeScreenshot="e10be33d788a7a536a105760a571ed23.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" SearchSteps="FuzzySelector, CV" Version="V4" Visibility="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="5d8538b1-5a98-448a-854d-ca0c2f5fc24f" CvElementArea="1769, 449, 129, 27" CvTextArea="1780, 456, 81, 15" CvTextArgument="Limpar filtros" CvType="Button" DesignTimeRectangle="1771, 452, 125, 22" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-label='Limpar todos os filtros' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-label='Limpar todos os filtros' tag='BUTTON' type='' class='pill_0602d2d0 clearAll_0602d2d0' aaname='Limpar filtros' check:innerText='Limpar filtros' /&gt;" Guid="acb2a63f-fea9-4e8c-ab01-387f2ca4bc1f" SearchSteps="FuzzySelector, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEUSURBVDhPY0AHzDkFBkC8H4j/I2EQ3wCqBDcAKQLi91BN6Bgkjt8QoIL7SBqw4ftQpQjA3Nz+Hoj/48VNbciGOEC1QgBWDVgwo6UNYQMmnjz9Hxkgy/F4+f6Xmr0Qhu8DcQCGASAAMgTETtq0BS4Owry+AcgGwHAAigEXXrwEG7Lw4qX/ypOnEWPAfRQDhLv7/zcePPz//fcfYAziEzDgP4oBIGfDDAEBo1nzSDMAZCsMHHjwEC4OwqKRcdgMQPUCPiydnPFffvEqdAPAgUgwIbE2toINUFy2FqYREY3oAKjQAaQYHWtOnfPf/NgF1ESEDQAVCQDxfSAGaUDGIDEBqDL8AKjQAIjPQzWCMIiNJScyMAAAIGu1wTJAuKMAAAAASUVORK5CYII=" InformativeScreenshot="8ce5dae5d48239adf11f6b4df32eed46.jpg" Selector="&lt;html app='chrome.exe' htmlwindowname='{}' title='AreaTecnico' /&gt;" Title="AreaTecnico" Url="https://dnsbppt.sharepoint.com/sites/CRMApp/Lists/DMRDRI/AllItems.aspx?viewid=1faac0b6%2Dcf0a%2D4996%2Da7f2%2D000144bfde19" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
